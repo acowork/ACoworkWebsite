@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1360" viewBox="0 0 1600 1360">
 <defs>
-<radialGradient id="bg" cx="50%" cy="4%" r="85%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="60%" stop-color="#FFFFFF"/></radialGradient>
+
 <filter id="g_soft" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#1F2A44" flood-opacity=".18"/></filter>
 <marker id="ar" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#93A1B5"/></marker>
 <marker id="ar_soft" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C3CEDE"/></marker>
@@ -9,7 +9,7 @@
 <radialGradient id="g_bot" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#6C8FF5" stop-opacity="0.50"/><stop offset="55%" stop-color="#6C8FF5" stop-opacity="0.22"/><stop offset="100%" stop-color="#6C8FF5" stop-opacity="0"/></radialGradient>
 <radialGradient id="g_dev" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#B6C0CD" stop-opacity="0.50"/><stop offset="55%" stop-color="#B6C0CD" stop-opacity="0.22"/><stop offset="100%" stop-color="#B6C0CD" stop-opacity="0"/></radialGradient>
 </defs>
-<rect x="0" y="0" width="1600" height="1360" fill="url(#bg)"/>
+
 <text x="800" y="66" font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,&quot;Helvetica Neue&quot;,Arial,&quot;Noto Sans&quot;,sans-serif" font-size="52" font-weight="800" fill="#111827" text-anchor="middle" letter-spacing="1">ACowork</text>
 <text x="800" y="104" font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,&quot;Helvetica Neue&quot;,Arial,&quot;Noto Sans&quot;,sans-serif" font-size="20" font-weight="400" fill="#7A8699" text-anchor="middle">Your AI colleague runs on your own devices — you drive it from anywhere.</text>
 <ellipse cx="800" cy="495" rx="400" ry="115" fill="#3FC0A4" fill-opacity="0.07"/>
