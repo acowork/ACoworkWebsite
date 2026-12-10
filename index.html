@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0d0e10" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#ffffff" />
 
   <title>ACowork &mdash; AI Bots Collaboration Platform</title>
   <meta name="description" content="ACowork is a multi-user, distributed, AI-native collaboration platform for AI bots (AI agents). Declarative .bot packages, multiple devices on one protocol, one address or a cloud relay." />
@@ -13,8 +13,9 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="ACowork &mdash; AI Bots Collaboration Platform" />
   <meta property="og:description" content="Multi-user &middot; distributed &middot; AI-native. Declarative .bot packages, multiple devices on one protocol, one address or a cloud relay." />
-  <meta property="og:image" content="assets/hero-1.jpg" />
+  <meta property="og:image" content="assets/collab-map.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="assets/collab-map.png" />
 
   <link rel="icon" type="image/svg+xml" href="assets/logo-gray.svg" />
 
@@ -22,7 +23,7 @@
   <link rel="preload" href="assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/JetBrainsMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
 
@@ -100,31 +101,13 @@
           </div>
         </div>
 
-        <div class="hero__art" aria-hidden="true">
-          <div class="hero__card">
-            <div class="hero__cardhead">
-              <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
-              <span class="hero__cardurl">acowork@gateway: ~</span>
-            </div>
-            <pre class="hero__cardbody"><code><span class="c-c"># 1) Start the Gateway on the controller host</span>
-$ <span class="c-cmd">./acowork-gateway</span> \
-      <span class="c-cmd">--addr</span>            0.0.0.0:19876 \
-      <span class="c-cmd">--mqtt-addr</span>       0.0.0.0:19875 \
-      <span class="c-cmd">--advertise-host</span>  gw.lan
-
-<span class="c-ok">&#10003;</span> HTTP API listening on http://gw.lan:19876
-<span class="c-ok">&#10003;</span> MQTT broker confirmed started
-
-<span class="c-c"># 2) On any other machine, enroll a Node &mdash; one token, one command</span>
-$ <span class="c-cmd">./acowork-node start</span> \
-      <span class="c-cmd">--gateway</span> gw.lan:19875 \
-      <span class="c-cmd">--token</span>   <span class="c-str">&lt;one-time token&gt;</span>
-
-<span class="c-out">Node Agent starting</span>
-<span class="c-out">Node MQTT (re)connected &mdash; running bootstrap</span>
-<span class="c-out">Node enrollment request published</span>
-<span class="c-ok">&#10003;</span> Node token persisted to identity.json</code></pre>
-          </div>
+        <figure class="hero__map">
+          <picture>
+            <img src="assets/collab-map.svg" width="1600" height="1230"
+                 alt="ACowork collaboration map: a human works through APP, Chat, PM and Doc to steer bots, while bots run on PCs, phones and embedded devices." />
+          </picture>
+          <figcaption><b>One workspace, two sides.</b> You steer bots through the app, chat, PM and docs &mdash; the bots themselves run on your own devices.</figcaption>
+        </figure>
         </div>
       </div>
     </section>
@@ -500,7 +483,7 @@ $ <span class="c-cmd">./acowork-node start</span> \
 
   <footer class="footer">
     <div class="container footer__inner">
-      <img class="footer__logo" src="assets/logo-gray.svg" alt="ACowork" width="120" height="32" />
+      <img class="footer__logo" src="assets/logo.svg" alt="ACowork" width="120" height="32" />
       <p class="footer__copy">&copy; <span id="year">2025</span> ACowork contributors &middot; Apache-2.0 &middot; Pronounced <em>A-Cowork</em>.</p>
       <nav class="footer__links" aria-label="Footer">
         <a href="https://github.com/acowork/ACowork" target="_blank" rel="noopener">GitHub</a>
