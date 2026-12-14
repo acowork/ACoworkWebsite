@@ -24,8 +24,8 @@ window.ACOWORK_I18N = {
   "hero.sub": "ACowork는 AI 봇을 위한 다중 사용자·분산형·AI 네이티브 협업 플랫폼입니다. 선언적 <code class=\"inline\">.bot</code> 패키지, 하나의 프로토콜로 여러 대바, 하나의 주소 또는 클라우드 릴레이.",
   "hero.download": "다운로드",
   "hero.star": "GitHub에서 Star",
-  "hero.artAlt": "ACowork 협업 맵. 사람은 앱, 채팅, PM, 문서를 통해 봇을 조종하고, 봇은 PC·스마트폰·임베디드 기기에서 실행됩니다.",
-  "hero.caption": "<b>하나의 작업 공간, 두 개의 면.</b>당신은 앱·채팅·PM·문서로 봇을 조종하고, 봇은 자신의 기기에서 실행됩니다.",
+  "hero.artAlt": "ACowork 협업 지도. 사람과 Bot은 하나의 프로젝트 계획, 하나의 워크플로, 하나의 문서를 공유하고, Bot은 PC·휴대폰·임베디드 기기에서 실행됩니다.",
+  "hero.caption": "<b>같은 워크스페이스, 하나의 프로젝트 계획.</b>사람과 Bot은 같은 계획, 같은 워크플로, 같은 문서에서 일합니다 &mdash; 지루한 일은 Bot이, 의사 결정과 승인은 사람이 합니다.",
 
   "philo.eyebrow": "철학",
   "philo.title": "Bot으로 사람을 대체하는 것이 아닙니다. 같은 계획, 같은 워크플로, 같은 문서 안에서 사람과 Bot이 함께 일합니다.",

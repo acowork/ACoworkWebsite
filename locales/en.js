@@ -25,8 +25,8 @@ window.ACOWORK_I18N = {
   "hero.sub": "ACowork is a multi-user, distributed, AI-native collaboration platform. Declarative <code class=\"inline\">.bot</code> packages, multiple devices on one protocol, one address or a cloud relay.",
   "hero.download": "Download",
   "hero.star": "Star on GitHub",
-  "hero.artAlt": "ACowork collaboration map: a human works through APP, Chat, PM and Doc to steer bots, while bots run on PCs, phones and embedded devices.",
-  "hero.caption": "<b>One workspace, two sides.</b> You steer bots through the app, chat, PM and docs &mdash; the bots themselves run on your own devices.",
+  "hero.artAlt": "ACowork collaboration map: people and bots share one project plan, one workflow and one document, while the bots run on PCs, phones and embedded devices.",
+  "hero.caption": "<b>One workspace, one project plan.</b> People and bots work the same plan, the same workflow, the same document &mdash; the bots take the grind, you keep the decisions and the approvals.",
 
   "philo.eyebrow": "Philosophy",
   "philo.title": "We&rsquo;re not replacing people with bots. We&rsquo;re working in the same plan, the same workflow, the same document.",

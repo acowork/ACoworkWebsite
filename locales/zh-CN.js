@@ -25,8 +25,8 @@ window.ACOWORK_I18N = {
   "hero.sub": "ACowork 是面向 AI 智能体的多人协作平台，分布式、AI 原生。声明式 <code class=\"inline\">.bot</code> 包、一套协议打通多台设备，一个地址直连，或经云端中继。",
   "hero.download": "下载",
   "hero.star": "在 GitHub 上 Star",
-  "hero.artAlt": "ACowork 协作示意图：人通过应用、聊天、PM 和文档指挥智能体，智能体则运行在电脑、手机和嵌入式设备上。",
-  "hero.caption": "<b>同一个工作区，两种角色。</b>你在应用、聊天、PM 和文档里指挥智能体，而智能体跑在你自己的设备上。",
+  "hero.artAlt": "ACowork 协作示意图：人与 Bot 共用同一份项目计划、同一套流程、同一篇文档，Bot 则运行在电脑、手机和嵌入式设备上。",
+  "hero.caption": "<b>同一个工作区，同一份项目计划。</b>人与 Bot 共用同一份计划、同一套流程、同一篇文档 &mdash; 脏活累活交给 Bot，决策和审批留给人。",
 
   "philo.eyebrow": "理念",
   "philo.title": "我们不是用 Bot 取代人，而是让人和 Bot 共用同一份计划、同一套流程、同一篇文档。",
