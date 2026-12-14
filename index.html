@@ -6,13 +6,13 @@
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#ffffff" />
 
-  <title>ACowork &mdash; AI Bots Collaboration Platform</title>
-  <meta name="description" content="ACowork is a multi-user, distributed, AI-native collaboration platform for AI bots (AI agents). Declarative .bot packages, multiple devices on one protocol, one address or a cloud relay." />
+  <title data-i18n-title="meta.title">ACowork &mdash; AI Bots Collaboration Platform</title>
+  <meta name="description" content="ACowork is a multi-user, distributed, AI-native collaboration platform for AI bots (AI agents). Declarative .bot packages, multiple devices on one protocol, one address or a cloud relay." data-i18n-attr="content:meta.description" />
   <meta name="keywords" content="ACowork, AI bots, AI agents, multi-bot, multi-agent, collaboration platform, declarative bot package, Rust, MCP, Grafeo" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ACowork &mdash; AI Bots Collaboration Platform" />
-  <meta property="og:description" content="Multi-user &middot; distributed &middot; AI-native. Declarative .bot packages, multiple devices on one protocol, one address or a cloud relay." />
+  <meta property="og:title" content="ACowork &mdash; AI Bots Collaboration Platform" data-i18n-attr="content:meta.title" />
+  <meta property="og:description" content="Multi-user &middot; distributed &middot; AI-native. Declarative .bot packages, multiple devices on one protocol, one address or a cloud relay." data-i18n-attr="content:meta.ogDescription" />
   <meta property="og:image" content="assets/collab-map.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="assets/collab-map.png" />
@@ -23,7 +23,38 @@
   <link rel="preload" href="assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/JetBrainsMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
+  <script>
+  // Language: resolve the locale before the first paint.
+  // ?lang= wins, then the visitor's saved choice, then the browser.
+  // A non-English locale hides the body for a moment (see the
+  // [data-i18n-pending] rule) so nobody sees the English copy first.
+  window.ACOWORK_I18N_PREF = (function () {
+    var OK = ['en', 'zh-CN', 'ja', 'ko'];
+    var param = null;
+    try { param = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (param && OK.indexOf(param) > -1) return param;
+    var saved = null;
+    try { saved = localStorage.getItem('acowork-lang'); } catch (e) {}
+    if (saved && OK.indexOf(saved) > -1) return saved;
+    var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < langs.length; i++) {
+      var l = (langs[i] || '').toLowerCase();
+      if (l.indexOf('zh') === 0) return 'zh-CN';
+      if (l.indexOf('ja') === 0) return 'ja';
+      if (l.indexOf('ko') === 0) return 'ko';
+      if (l.indexOf('en') === 0) return 'en';
+    }
+    return 'en';
+  })();
+  (function () {
+    var root = document.documentElement;
+    root.setAttribute('lang', window.ACOWORK_I18N_PREF);
+    if (window.ACOWORK_I18N_PREF !== 'en') root.setAttribute('data-i18n-pending', '');
+    // failsafe: never keep the page hidden because a locale file is missing
+    setTimeout(function () { root.removeAttribute('data-i18n-pending'); }, 1500);
+  })();
+  </script>
   <script>
   // Theme: follow the system until the visitor chooses, then remember it.
   // Runs before paint so a dark visitor never sees a white flash.
@@ -37,8 +68,15 @@
     function apply(t) { root.setAttribute('data-theme', t); }
     function label(t) {
       var b = root.querySelector('.theme-toggle');
-      if (b) b.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      if (!b) return;
+      // the wording follows the active language once i18n.js is up
+      var i18n = window.ACoworkI18n;
+      var key = t === 'dark' ? 'theme.light' : 'theme.dark';
+      var text = i18n && i18n.t ? i18n.t(key) : '';
+      b.setAttribute('aria-label', text || (t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'));
     }
+    // i18n.js calls this back after it (re)labels the page
+    window.ACoworkApplyThemeLabel = function () { label(root.getAttribute('data-theme')); };
     apply(forced || stored() || (mq.matches ? 'dark' : 'light'));
     // the button does not exist yet up here, so label it once the body is parsed
     document.addEventListener('DOMContentLoaded', function () { label(root.getAttribute('data-theme')); });
@@ -63,20 +101,33 @@
         <img src="assets/logo.svg" alt="ACowork" class="nav__logo nav__logo--light" height="40" />
           <img src="assets/logo-dark.svg" alt="" aria-hidden="true" class="nav__logo nav__logo--dark" height="40" />
       </a>
-      <nav class="nav__links" aria-label="Primary">
-        <a href="#download">Download</a>
-        <a href="#features">Features</a>
-        <a href="#start">Get Started</a>
-        <a href="https://hub.acowork.ai">Bot Hub</a>
-        <a href="https://gallery.acowork.ai">App Gallery</a>
+      <nav class="nav__links" aria-label="Primary" data-i18n-attr="aria-label:nav.primary">
+        <a href="#download" data-i18n="nav.download">Download</a>
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#start" data-i18n="nav.start">Get Started</a>
+        <a href="https://hub.acowork.ai" data-i18n="nav.hub">Bot Hub</a>
+        <a href="https://gallery.acowork.ai" data-i18n="nav.gallery">App Gallery</a>
       </nav>
       <div class="nav__actions">
-        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Theme">
+        <div class="lang" id="lang-switch">
+          <button class="lang__btn" type="button" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Change language" title="Language" data-i18n-attr="aria-label:nav.langSwitch;title:nav.lang">
+            <svg class="lang__globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15 0 18-2.6-3-2.6-15.4 0-18Z"/></svg>
+            <span class="lang__current" id="lang-current">EN</span>
+          </button>
+          <div class="lang__menu" id="lang-menu" role="menu" hidden>
+            <button class="lang__item" type="button" role="menuitemradio" aria-checked="true"  data-lang-option="en">English</button>
+            <button class="lang__item" type="button" role="menuitemradio" aria-checked="false" data-lang-option="zh-CN">中文</button>
+            <button class="lang__item" type="button" role="menuitemradio" aria-checked="false" data-lang-option="ja">日本語</button>
+            <button class="lang__item" type="button" role="menuitemradio" aria-checked="false" data-lang-option="ko">한국어</button>
+          </div>
+        </div>
+
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Theme" data-i18n-attr="title:theme.title">
           <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
         </button>
 
-        <div class="nav__social" aria-label="Community">
+        <div class="nav__social" aria-label="Community" data-i18n-attr="aria-label:nav.community">
           <a class="nav__icon" href="https://github.com/acowork/ACowork" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub" id="github-link">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.4-1.34-1.77-1.34-1.77-1.1-.74.08-.73.08-.73 1.21.08 1.85 1.24 1.85 1.24 1.08 1.85 2.84 1.31 3.53 1 .11-.78.42-1.31.77-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.17 0 0 1.01-.32 3.3 1.23a11.45 11.45 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.47 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
           </a>
@@ -95,7 +146,7 @@
             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
           </a>
         </div>
-        <button class="nav__toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <button class="nav__toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" data-i18n-attr="aria-label:nav.menu">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -113,35 +164,27 @@
         <div class="hero__copy">
           <a class="eyebrow" href="https://github.com/acowork/ACowork" target="_blank" rel="noopener">
             <span class="eyebrow__dot"></span>
-            Now in Alpha &middot; v0.1.0
+            <span data-i18n="hero.eyebrow">Now in Alpha &middot; v0.1.0</span>
           </a>
-          <h1 class="hero__title">
-            One platform for
-            <span class="grad-text">humans &amp; AI bots</span>
-            to ship work together.
-          </h1>
-          <p class="hero__sub">
-            ACowork is a multi-user, distributed, AI-native collaboration platform.
-            Declarative <code class="inline">.bot</code> packages, multiple devices
-            on one protocol, one address or a cloud relay.
-          </p>
+          <h1 class="hero__title" data-i18n-html="hero.title">One platform for <span class="grad-text">humans &amp; AI bots</span> to ship work together.</h1>
+          <p class="hero__sub" data-i18n-html="hero.sub">ACowork is a multi-user, distributed, AI-native collaboration platform. Declarative <code class="inline">.bot</code> packages, multiple devices on one protocol, one address or a cloud relay.</p>
           <div class="hero__cta">
             <a class="btn btn--primary" href="#download">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M5 21h14"/></svg>
-              Download
+              <span data-i18n="hero.download">Download</span>
             </a>
             <a class="btn btn--ghost" href="https://github.com/acowork/ACowork" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.4-1.34-1.77-1.34-1.77-1.1-.74.08-.73.08-.73 1.21.08 1.85 1.24 1.85 1.24 1.08 1.85 2.84 1.31 3.53 1 .11-.78.42-1.31.77-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.17 0 0 1.01-.32 3.3 1.23a11.45 11.45 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.47 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
-              Star on GitHub
+              <span data-i18n="hero.star">Star on GitHub</span>
             </a>
           </div>
         </div>
 
         <figure class="hero__map">
-          <img class="hero__art hero__art--light" src="assets/collab-map.svg" width="1600" height="1230"
-               alt="ACowork collaboration map: a human works through APP, Chat, PM and Doc to steer bots, while bots run on PCs, phones and embedded devices." />
-          <img class="hero__art hero__art--dark" src="assets/collab-map-dark.svg" width="1600" height="1230" alt="" aria-hidden="true" />
-          <figcaption><b>One workspace, two sides.</b> You steer bots through the app, chat, PM and docs &mdash; the bots themselves run on your own devices.</figcaption>
+          <img class="hero__art hero__art--light" id="hero-art-light" src="assets/collab-map.svg" width="1600" height="1230"
+               alt="ACowork collaboration map: a human works through APP, Chat, PM and Doc to steer bots, while bots run on PCs, phones and embedded devices." data-i18n-attr="alt:hero.artAlt" />
+          <img class="hero__art hero__art--dark" id="hero-art-dark" src="assets/collab-map-dark.svg" width="1600" height="1230" alt="" aria-hidden="true" />
+          <figcaption data-i18n-html="hero.caption"><b>One workspace, two sides.</b> You steer bots through the app, chat, PM and docs &mdash; the bots themselves run on your own devices.</figcaption>
         </figure>
         </div>
       </div>
@@ -150,9 +193,9 @@
     <section class="section manifesto" id="philosophy" aria-labelledby="philosophy-title">
       <div class="container">
         <div class="manifesto__inner">
-          <p class="eyebrow eyebrow--center">Philosophy</p>
-          <h2 class="manifesto__statement" id="philosophy-title">We&rsquo;re not automating bots. We&rsquo;re making them behave like people.</h2>
-          <p class="manifesto__note">Automation tries to pull the human out of the loop. ACowork is designed the other way &mdash; no sub-bots, no orchestration trees to babysit. Just a <code class="inline">chat-session</code> to think the work through, and an <code class="inline">execute-session</code> to carry it out, with you in the loop.</p>
+          <p class="eyebrow eyebrow--center" data-i18n="philo.eyebrow">Philosophy</p>
+          <h2 class="manifesto__statement" id="philosophy-title" data-i18n-html="philo.title">We&rsquo;re not automating bots. We&rsquo;re making them behave like people.</h2>
+          <p class="manifesto__note" data-i18n-html="philo.note">Automation tries to pull the human out of the loop. ACowork is designed the other way &mdash; no sub-bots, no orchestration trees to babysit. Just a <code class="inline">chat-session</code> to think the work through, and an <code class="inline">execute-session</code> to carry it out, with you in the loop.</p>
         </div>
       </div>
     </section>
@@ -160,57 +203,57 @@
     <section class="section section--alt" id="download">
       <div class="container">
         <header class="section__head">
-          <p class="eyebrow eyebrow--center">Download</p>
-          <h2 class="section__title">Pick your platform.</h2>
-          <p class="section__lead">Pre-built binaries for desktop, plus Android. Alpha channel &mdash; <a href="https://github.com/acowork/ACowork/releases" target="_blank" rel="noopener">see releases</a> for the latest.</p>
+          <p class="eyebrow eyebrow--center" data-i18n="dl.eyebrow">Download</p>
+          <h2 class="section__title" data-i18n="dl.title">Pick your platform.</h2>
+          <p class="section__lead" data-i18n-html="dl.lead">Pre-built binaries for desktop, plus Android. Alpha channel &mdash; <a href="https://github.com/acowork/ACowork/releases" target="_blank" rel="noopener">see releases</a> for the latest.</p>
         </header>
 
         <div class="dl-grid">
           <a class="dl-card" href="https://github.com/acowork/ACowork/releases" target="_blank" rel="noopener">
             <div class="dl-card__body">
               <h3><strong class="dl-name">Windows</strong></h3>
-              <p>Windows 10/11 &middot; x64 &middot; <code>.msi</code> / <code>.exe</code></p>
-              <span class="dl-meta dl-meta--alpha">Alpha &middot; build from source</span>
+              <p data-i18n-html="dl.win.spec">Windows 10/11 &middot; x64 &middot; <code>.msi</code> / <code>.exe</code></p>
+              <span class="dl-meta dl-meta--alpha" data-i18n="dl.alpha">Alpha &middot; build from source</span>
             </div>
           </a>
 
           <a class="dl-card" href="https://github.com/acowork/ACowork/releases" target="_blank" rel="noopener">
             <div class="dl-card__body">
               <h3><strong class="dl-name">macOS</strong></h3>
-              <p>macOS 12+ &middot; Universal &middot; <code>.dmg</code></p>
-              <span class="dl-meta dl-meta--alpha">Alpha &middot; build from source</span>
+              <p data-i18n-html="dl.mac.spec">macOS 12+ &middot; Universal &middot; <code>.dmg</code></p>
+              <span class="dl-meta dl-meta--alpha" data-i18n="dl.alpha">Alpha &middot; build from source</span>
             </div>
           </a>
 
           <a class="dl-card" href="https://github.com/acowork/ACowork/releases" target="_blank" rel="noopener">
             <div class="dl-card__body">
               <h3><strong class="dl-name">Linux</strong></h3>
-              <p>x86_64 / arm64 &middot; <code>.deb</code> &middot; <code>.rpm</code> &middot; <code>.AppImage</code></p>
-              <span class="dl-meta dl-meta--alpha">Alpha &middot; build from source</span>
+              <p data-i18n-html="dl.linux.spec">x86_64 / arm64 &middot; <code>.deb</code> &middot; <code>.rpm</code> &middot; <code>.AppImage</code></p>
+              <span class="dl-meta dl-meta--alpha" data-i18n="dl.alpha">Alpha &middot; build from source</span>
             </div>
           </a>
 
           <a class="dl-card" href="https://github.com/acowork/ACowork/releases" target="_blank" rel="noopener">
             <div class="dl-card__body">
               <h3><strong class="dl-name">Android</strong></h3>
-              <p>Android 9+ &middot; arm64 &middot; <code>.apk</code></p>
-              <span class="dl-meta dl-meta--alpha">Alpha &middot; build from source</span>
+              <p data-i18n-html="dl.android.spec">Android 9+ &middot; arm64 &middot; <code>.apk</code></p>
+              <span class="dl-meta dl-meta--alpha" data-i18n="dl.alpha">Alpha &middot; build from source</span>
             </div>
           </a>
           <a class="dl-card" href="https://github.com/acowork/ACowork" target="_blank" rel="noopener">
             <div class="dl-card__body">
               <h3><strong class="dl-name">iOS</strong></h3>
-              <p>iOS 15+ &middot; arm64 &middot; <code>.ipa</code></p>
-              <span class="dl-meta dl-meta--soon">Coming soon</span>
+              <p data-i18n-html="dl.ios.spec">iOS 15+ &middot; arm64 &middot; <code>.ipa</code></p>
+              <span class="dl-meta dl-meta--soon" data-i18n="dl.soon">Coming soon</span>
             </div>
           </a>
         </div>
 
         <div class="dl-build">
-          <p class="dl-build__title">Or build from source &mdash; component by component:</p>
+          <p class="dl-build__title" data-i18n="dl.buildTitle">Or build from source &mdash; component by component:</p>
 
           <div class="ptabs" data-ptabs-group="platform">
-            <div class="ptabs__bar" role="tablist" aria-label="Build platform">
+            <div class="ptabs__bar" role="tablist" aria-label="Build platform" data-i18n-attr="aria-label:dl.tabs.build">
               <button type="button" class="ptabs__btn is-active" data-ptab="macos"   role="tab" aria-selected="true">macOS</button>
               <button type="button" class="ptabs__btn"           data-ptab="windows" role="tab" aria-selected="false">Windows</button>
               <button type="button" class="ptabs__btn"           data-ptab="linux"   role="tab" aria-selected="false">Linux</button>
@@ -222,17 +265,17 @@
                   <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
                   <span class="terminal__url">zsh: ~/ACowork</span>
                 </div>
-                <pre class="code terminal__body"><code><span class="c-c"># 0) Get the source (cross-platform; same on every OS)</span>
+                <pre class="code terminal__body"><code><span class="c-c" data-i18n="dl.c0"># 0) Get the source (cross-platform; same on every OS)</span>
 <span class="c-cd">$</span> git clone https://github.com/acowork/ACowork
 <span class="c-cd">$</span> cd ACowork
 
-<span class="c-c"># 1) Core &mdash; Gateway + Runtime + Node Service (release profile)</span>
+<span class="c-c" data-i18n="dl.c1"># 1) Core &mdash; Gateway + Runtime + Node Service (release profile)</span>
 <span class="c-cd">$</span> ./dev/common/build_core.sh
 
-<span class="c-c"># 2) Desktop App &mdash; macOS (.app / .dmg)</span>
+<span class="c-c" data-i18n="dl.c2.macos"># 2) Desktop App &mdash; macOS (.app / .dmg)</span>
 <span class="c-cd">$</span> ./dev/desktop/macos/package_desktop_macos.sh
 
-<span class="c-c"># 3) Mobile App &mdash; Android (signed release)</span>
+<span class="c-c" data-i18n="dl.c3"># 3) Mobile App &mdash; Android (signed release)</span>
 <span class="c-cd">$</span> ./dev/android/build_mobile.sh</code></pre>
               </div>
             </div>
@@ -243,17 +286,17 @@
                   <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
                   <span class="terminal__url">pwsh: ~\ACowork</span>
                 </div>
-                <pre class="code terminal__body"><code><span class="c-c"># 0) Get the source (cross-platform; same on every OS)</span>
+                <pre class="code terminal__body"><code><span class="c-c" data-i18n="dl.c0"># 0) Get the source (cross-platform; same on every OS)</span>
 <span class="c-cd">$</span> git clone https://github.com/acowork/ACowork
 <span class="c-cd">$</span> cd ACowork
 
-<span class="c-c"># 1) Core &mdash; Gateway + Runtime + Node Service (release profile)</span>
+<span class="c-c" data-i18n="dl.c1"># 1) Core &mdash; Gateway + Runtime + Node Service (release profile)</span>
 <span class="c-cd">$</span> .\dev\common\build_core.ps1
 
-<span class="c-c"># 2) Desktop App &mdash; Windows (.msi / NSIS)</span>
+<span class="c-c" data-i18n="dl.c2.windows"># 2) Desktop App &mdash; Windows (.msi / NSIS)</span>
 <span class="c-cd">$</span> .\dev\desktop\windows\package_desktop_windows.ps1
 
-<span class="c-c"># 3) Mobile App &mdash; Android (signed release)</span>
+<span class="c-c" data-i18n="dl.c3"># 3) Mobile App &mdash; Android (signed release)</span>
 <span class="c-cd">$</span> .\dev\android\build_mobile.ps1</code></pre>
               </div>
             </div>
@@ -264,23 +307,23 @@
                   <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
                   <span class="terminal__url">bash: ~/ACowork</span>
                 </div>
-                <pre class="code terminal__body"><code><span class="c-c"># 0) Get the source (cross-platform; same on every OS)</span>
+                <pre class="code terminal__body"><code><span class="c-c" data-i18n="dl.c0"># 0) Get the source (cross-platform; same on every OS)</span>
 <span class="c-cd">$</span> git clone https://github.com/acowork/ACowork
 <span class="c-cd">$</span> cd ACowork
 
-<span class="c-c"># 1) Core &mdash; Gateway + Runtime + Node Service (release profile)</span>
+<span class="c-c" data-i18n="dl.c1"># 1) Core &mdash; Gateway + Runtime + Node Service (release profile)</span>
 <span class="c-cd">$</span> ./dev/common/build_core.sh
 
-<span class="c-c"># 2) Desktop App &mdash; Linux (.deb / .rpm / AppImage)</span>
+<span class="c-c" data-i18n="dl.c2.linux"># 2) Desktop App &mdash; Linux (.deb / .rpm / AppImage)</span>
 <span class="c-cd">$</span> ./dev/desktop/linux/package_desktop_linux.sh
 
-<span class="c-c"># 3) Mobile App &mdash; Android (signed release)</span>
+<span class="c-c" data-i18n="dl.c3"># 3) Mobile App &mdash; Android (signed release)</span>
 <span class="c-cd">$</span> ./dev/android/build_mobile.sh</code></pre>
               </div>
             </div>
           </div>
 
-          <p class="dl-build__note">Need prebuilt convenience? Watch / star <a href="https://github.com/acowork/ACowork" target="_blank" rel="noopener">the GitHub repo</a> to be notified when release artifacts ship.</p>
+          <p class="dl-build__note" data-i18n-html="dl.buildNote">Need prebuilt convenience? Watch / star <a href="https://github.com/acowork/ACowork" target="_blank" rel="noopener">the GitHub repo</a> to be notified when release artifacts ship.</p>
         </div>
       </div>
     </section>
@@ -288,40 +331,40 @@
     <section class="section" id="features">
       <div class="container">
         <header class="section__head">
-          <p class="eyebrow eyebrow--center">Features</p>
-          <h2 class="section__title">What you get, out of the box.</h2>
+          <p class="eyebrow eyebrow--center" data-i18n="sec.features.eyebrow">Features</p>
+          <h2 class="section__title" data-i18n="sec.features.title">What you get, out of the box.</h2>
         </header>
 
         <div class="ft-grid">
           <article class="ft">
             <div class="ft__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><polygon points="10 8 16 12 10 16 10 8"/></svg></div>
-            <h3>Talk it through, then let it run</h3>
-            <p>Two-stage sessions: <strong>Chat</strong> to shape the plan, <strong>Execute</strong> to run it end-to-end. The chat stage holds no execution tools &mdash; it can only talk, read, and hand off.</p>
+            <h3 data-i18n="ft1.title">Talk it through, then let it run</h3>
+            <p data-i18n-html="ft1.body">Two-stage sessions: <strong>Chat</strong> to shape the plan, <strong>Execute</strong> to run it end-to-end. The chat stage holds no execution tools &mdash; it can only talk, read, and hand off.</p>
           </article>
           <article class="ft">
             <div class="ft__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg></div>
-            <h3>Declarative bots</h3>
-            <p><code class="inline">.bot</code> packages &mdash; manifest + prompts + skills, <strong>no executable code</strong>, signed and verified at install time.</p>
+            <h3 data-i18n="ft2.title">Declarative bots</h3>
+            <p data-i18n-html="ft2.body"><code class="inline">.bot</code> packages &mdash; manifest + prompts + skills, <strong>no executable code</strong>, signed and verified at install time.</p>
           </article>
           <article class="ft">
             <div class="ft__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 10.27 7 3.34"/><path d="m11 13.73-4 6.93"/><path d="M12 22v-2"/><path d="M12 2v2"/><path d="M14 12h8"/><path d="m17 20.66-1-1.73"/><path d="m17 3.34-1 1.73"/><path d="M2 12h2"/><path d="m20.66 17-1.73-1"/><path d="m20.66 7-1.73 1"/><path d="m3.34 17 1.73-1"/><path d="m3.34 7 1.73 1"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="8"/></svg></div>
-            <h3>Universal protocol</h3>
-            <p>One contract for runtimes, nodes, and devices. PC, phone, pad, or embedded devices &mdash; anything that speaks it joins the network.</p>
+            <h3 data-i18n="ft3.title">Universal protocol</h3>
+            <p data-i18n-html="ft3.body">One contract for runtimes, nodes, and devices. PC, phone, pad, or embedded devices &mdash; anything that speaks it joins the network.</p>
           </article>
           <article class="ft">
             <div class="ft__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg></div>
-            <h3>Distributed by default</h3>
-            <p>One protocol, every topology. Direct to a server address, or through a cloud relay &mdash; the same contract, no branches.</p>
+            <h3 data-i18n="ft4.title">Distributed by default</h3>
+            <p data-i18n-html="ft4.body">One protocol, every topology. Direct to a server address, or through a cloud relay &mdash; the same contract, no branches.</p>
           </article>
           <article class="ft">
             <div class="ft__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"/><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"/></svg></div>
-            <h3>AI-native PM &amp; Doc</h3>
-            <p><code class="inline">acowork-pm</code> and <code class="inline">acowork-doc</code> as first-class services &mdash; REST + MCP, real-time multi-user editing.</p>
+            <h3 data-i18n="ft5.title">AI-native PM &amp; Doc</h3>
+            <p data-i18n-html="ft5.body"><code class="inline">acowork-pm</code> and <code class="inline">acowork-doc</code> as first-class services &mdash; REST + MCP, real-time multi-user editing.</p>
           </article>
           <article class="ft">
             <div class="ft__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div>
-            <h3>Multi-tier permission system</h3>
-            <p><strong>Admin</strong>/<strong>user</strong> roles &middot; per-<strong>node</strong>, per-<strong>bot</strong>, and per-<strong>session</strong> visibility with explicit user grants. Least privilege, by default.</p>
+            <h3 data-i18n="ft6.title">Multi-tier permission system</h3>
+            <p data-i18n-html="ft6.body"><strong>Admin</strong>/<strong>user</strong> roles &middot; per-<strong>node</strong>, per-<strong>bot</strong>, and per-<strong>session</strong> visibility with explicit user grants. Least privilege, by default.</p>
           </article>
         </div>
       </div>
@@ -330,30 +373,30 @@
     <section class="section section--alt" id="start">
       <div class="container">
         <header class="section__head">
-          <p class="eyebrow eyebrow--center">Get Started</p>
-          <h2 class="section__title">One address. Two transports.</h2>
-          <p class="section__lead">A client picks a transport &mdash; <strong>Direct</strong> or <strong>Relay</strong>. Direct is just a server address; Relay adds a cloud tunnel on top of it. Everything else stays the same contract.</p>
+          <p class="eyebrow eyebrow--center" data-i18n="sec.start.eyebrow">Get Started</p>
+          <h2 class="section__title" data-i18n="sec.start.title">One address. Two transports.</h2>
+          <p class="section__lead" data-i18n-html="sec.start.lead">A client picks a transport &mdash; <strong>Direct</strong> or <strong>Relay</strong>. Direct is just a server address; Relay adds a cloud tunnel on top of it. Everything else stays the same contract.</p>
         </header>
 
         <div class="topology">
           <header class="topology__head">
-            <p class="eyebrow eyebrow--center">Transports</p>
-            <h3>Pick how the client reaches the Gateway.</h3>
-            <p>Both transports run the same Gateway, the same protocol, the same bots. Only the path differs.</p>
+            <p class="eyebrow eyebrow--center" data-i18n="topo.eyebrow">Transports</p>
+            <h3 data-i18n="topo.title">Pick how the client reaches the Gateway.</h3>
+            <p data-i18n="topo.sub">Both transports run the same Gateway, the same protocol, the same bots. Only the path differs.</p>
           </header>
 
           <div class="modes">
             <article class="mode">
               <header class="mode__head">
-                <span class="mode__tag">A &middot; Direct</span>
-                <h3>Talk to a server address</h3>
-                <p>The client asks for exactly one thing: a Gateway address. <code class="inline">127.0.0.1</code>, a LAN host, a hostname &mdash; the same setting either way. &ldquo;Local&rdquo; and &ldquo;remote&rdquo; are not two modes you pick; they are two answers to &ldquo;is this address on this machine?&rdquo;</p>
+                <span class="mode__tag" data-i18n="modeA.tag">A &middot; Direct</span>
+                <h3 data-i18n="modeA.title">Talk to a server address</h3>
+                <p data-i18n-html="modeA.body">The client asks for exactly one thing: a Gateway address. <code class="inline">127.0.0.1</code>, a LAN host, a hostname &mdash; the same setting either way. &ldquo;Local&rdquo; and &ldquo;remote&rdquo; are not two modes you pick; they are two answers to &ldquo;is this address on this machine?&rdquo;</p>
               </header>
               <div class="mode__stack">
                 <div class="mode__step">
-                  <span class="mode__step-label">Gateway &middot; the machine the clients point at</span>
+                  <span class="mode__step-label" data-i18n="step.gateway">Gateway &middot; the machine the clients point at</span>
                   <div class="ptabs" data-ptabs-group="platform">
-                    <div class="ptabs__bar" role="tablist" aria-label="Platform">
+                    <div class="ptabs__bar" role="tablist" aria-label="Platform" data-i18n-attr="aria-label:dl.tabs.platform">
                       <button type="button" class="ptabs__btn is-active" data-ptab="macos"   role="tab" aria-selected="true">macOS</button>
                       <button type="button" class="ptabs__btn"           data-ptab="windows" role="tab" aria-selected="false">Windows</button>
                       <button type="button" class="ptabs__btn"           data-ptab="linux"   role="tab" aria-selected="false">Linux</button>
@@ -395,23 +438,23 @@
                       </div>
                     </div>
                   </div>
-                  <p class="mode__note">The Gateway auto-spawns one <code class="inline">name=local</code> Node Service, so a single machine is already a complete deployment &mdash; nothing to enroll by hand. To reach it from the LAN, bind it wide: <code class="inline">--addr 0.0.0.0:19876 --mqtt-addr 0.0.0.0:19875 --advertise-host gw.lan</code>.</p>
+                  <p class="mode__note" data-i18n-html="step.gateway.note">The Gateway auto-spawns one <code class="inline">name=local</code> Node Service, so a single machine is already a complete deployment &mdash; nothing to enroll by hand. To reach it from the LAN, bind it wide: <code class="inline">--addr 0.0.0.0:19876 --mqtt-addr 0.0.0.0:19875 --advertise-host gw.lan</code>.</p>
                 </div>
                 <div class="mode__step">
-                  <span class="mode__step-label">Node &middot; every extra machine (optional)</span>
-                  <p class="mode__note">A new machine joins with a <strong>one-time enrollment token</strong> &mdash; that token is what binds the machine to your account. Only a Gateway you already trust can mint one, so the new box never sees your password. Three ways to get one:</p>
+                  <span class="mode__step-label" data-i18n="step.node">Node &middot; every extra machine (optional)</span>
+                  <p class="mode__note" data-i18n-html="step.node.intro">A new machine joins with a <strong>one-time enrollment token</strong> &mdash; that token is what binds the machine to your account. Only a Gateway you already trust can mint one, so the new box never sees your password. Three ways to get one:</p>
                   <ul class="tokenways">
                     <li>
-                      <span class="tokenways__k">Desktop</span>
-                      <p>On first-run setup, or in the <strong>bot library</strong> whenever it says there is no node yet, open <strong>Start a node on another machine</strong>. It mints the token and prints the command below with the host, MQTT port and token already filled in. Copy it, paste it on the target box.</p>
+                      <span class="tokenways__k" data-i18n="tw.desktop.k">Desktop</span>
+                      <p data-i18n-html="tw.desktop.body">On first-run setup, or in the <strong>bot library</strong> whenever it says there is no node yet, open <strong>Start a node on another machine</strong>. It mints the token and prints the command below with the host, MQTT port and token already filled in. Copy it, paste it on the target box.</p>
                     </li>
                     <li>
-                      <span class="tokenways__k">CLI</span>
-                      <p>Leave <code class="inline">--token</code> off on a fresh machine: <code class="inline">acowork-node start --gateway gw.lan:19875</code> prompts for your account, mints its own one-time token over the Gateway HTTP API, and spends it on the spot &mdash; it never appears in argv, config files, or logs.</p>
+                      <span class="tokenways__k" data-i18n="tw.cli.k">CLI</span>
+                      <p data-i18n-html="tw.cli.body">Leave <code class="inline">--token</code> off on a fresh machine: <code class="inline">acowork-node start --gateway gw.lan:19875</code> prompts for your account, mints its own one-time token over the Gateway HTTP API, and spends it on the spot &mdash; it never appears in argv, config files, or logs.</p>
                     </li>
                     <li>
-                      <span class="tokenways__k">Script</span>
-                      <p>For CI and bulk deploys, mint it yourself. Sign in, then ask for a token; the plaintext is returned exactly once.</p>
+                      <span class="tokenways__k" data-i18n="tw.script.k">Script</span>
+                      <p data-i18n-html="tw.script.body">For CI and bulk deploys, mint it yourself. Sign in, then ask for a token; the plaintext is returned exactly once.</p>
                       <pre class="code tokenways__code"><code><span class="c-cd">$</span> <span class="c-cmd">curl</span> -s -X POST http://gw.lan:19876/api/auth/login \
       -H <span class="c-str">'content-type: application/json'</span> \
       -d <span class="c-str">'{"username":"ops","password":"&hellip;"}'</span>
@@ -424,7 +467,7 @@
                     </li>
                   </ul>
                   <div class="ptabs" data-ptabs-group="platform">
-                    <div class="ptabs__bar" role="tablist" aria-label="Platform">
+                    <div class="ptabs__bar" role="tablist" aria-label="Platform" data-i18n-attr="aria-label:dl.tabs.platform">
                       <button type="button" class="ptabs__btn is-active" data-ptab="macos"   role="tab" aria-selected="true">macOS</button>
                       <button type="button" class="ptabs__btn"           data-ptab="windows" role="tab" aria-selected="false">Windows</button>
                       <button type="button" class="ptabs__btn"           data-ptab="linux"   role="tab" aria-selected="false">Linux</button>
@@ -475,21 +518,21 @@
                       </div>
                     </div>
                   </div>
-                  <p class="mode__note">A token is single-use and expires in an hour (24h ceiling) &mdash; reopen the guide to mint another. Once a machine has enrolled it keeps its own long-lived node credential and reconnects by itself, so you enroll each box exactly once. Bots then run on whichever node you schedule them on &mdash; the Gateway routes, the node executes.</p>
+                  <p class="mode__note" data-i18n-html="step.node.note">A token is single-use and expires in an hour (24h ceiling) &mdash; reopen the guide to mint another. Once a machine has enrolled it keeps its own long-lived node credential and reconnects by itself, so you enroll each box exactly once. Bots then run on whichever node you schedule them on &mdash; the Gateway routes, the node executes.</p>
                 </div>
-                <p class="mode__apps"><strong>Desktop</strong> &mdash; Settings &rarr; <em>Gateway</em> &rarr; <em>Gateway Connection</em> &rarr; <em>Direct</em>, then pick or type the address. <code class="inline">http://127.0.0.1:19876</code> is the first entry in the list, and if no Gateway is listening there the app starts one for you. &middot; <strong>Mobile</strong> &mdash; the same address; works on the phone over Wi-Fi.</p>
+                <p class="mode__apps" data-i18n-html="modeA.apps"><strong>Desktop</strong> &mdash; Settings &rarr; <em>Gateway</em> &rarr; <em>Gateway Connection</em> &rarr; <em>Direct</em>, then pick or type the address. <code class="inline">http://127.0.0.1:19876</code> is the first entry in the list, and if no Gateway is listening there the app starts one for you. &middot; <strong>Mobile</strong> &mdash; the same address; works on the phone over Wi-Fi.</p>
               </div>
             </article>
 
             <article class="mode">
               <header class="mode__head">
-                <span class="mode__tag">B &middot; Relay</span>
-                <h3>Reach it from anywhere</h3>
-                <p>Behind NAT, or a home Gateway you want on the go? The Gateway dials out to a cloud relay and the client connects to its device domain over TLS &mdash; no open port, no VPN, no inbound firewall rule.</p>
+                <span class="mode__tag" data-i18n="modeB.tag">B &middot; Relay</span>
+                <h3 data-i18n="modeB.title">Reach it from anywhere</h3>
+                <p data-i18n="modeB.body">Behind NAT, or a home Gateway you want on the go? The Gateway dials out to a cloud relay and the client connects to its device domain over TLS &mdash; no open port, no VPN, no inbound firewall rule.</p>
               </header>
               <div class="mode__stack">
                 <div class="mode__step">
-                  <span class="mode__step-label">Gateway &middot; turn the tunnel on</span>
+                  <span class="mode__step-label" data-i18n="step.relay">Gateway &middot; turn the tunnel on</span>
                   <div class="terminal">
                     <div class="terminal__head">
                       <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
@@ -499,19 +542,19 @@
 <span class="c-cmd">enabled</span> = <span class="c-str">true</span>
 <span class="c-cmd">url</span>     = <span class="c-str">"wss://relay.example.com/tunnel"</span></code></pre>
                   </div>
-                  <p class="mode__note">The file lives in the Gateway directory &mdash; <code class="inline">config/gateway.toml</code> under the ACowork home folder. Restart the Gateway to bring the tunnel up; it reconnects on its own if the relay drops. Operators can also flip it at runtime with <code class="inline">POST /api/relay/enable</code>, which needs a signed-in account token.</p>
+                  <p class="mode__note" data-i18n-html="step.relay.note1">The file lives in the Gateway directory &mdash; <code class="inline">config/gateway.toml</code> under the ACowork home folder. Restart the Gateway to bring the tunnel up; it reconnects on its own if the relay drops. Operators can also flip it at runtime with <code class="inline">POST /api/relay/enable</code>, which needs a signed-in account token.</p>
                 </div>
                 <div class="mode__step">
-                  <span class="mode__step-label">Device id</span>
-                  <p class="mode__note">The tunnel mints a device id on first connect and keeps it in <code class="inline">relay_identity.json</code>. Read it from the Gateway&rsquo;s <code class="inline">/api/relay/status</code>, or straight from the Desktop settings panel. The client address is that id plus your relay domain: <code class="inline">https://&lt;gw-id&gt;.relay.example.com</code>. A relay address is always <code class="inline">https://</code> &mdash; it carries the WSS MQTT bridge, and a plain-http address would answer <code class="inline">/health</code> while realtime stayed dead.</p>
+                  <span class="mode__step-label" data-i18n="step.device">Device id</span>
+                  <p class="mode__note" data-i18n-html="step.device.note">The tunnel mints a device id on first connect and keeps it in <code class="inline">relay_identity.json</code>. Read it from the Gateway&rsquo;s <code class="inline">/api/relay/status</code>, or straight from the Desktop settings panel. The client address is that id plus your relay domain: <code class="inline">https://&lt;gw-id&gt;.relay.example.com</code>. A relay address is always <code class="inline">https://</code> &mdash; it carries the WSS MQTT bridge, and a plain-http address would answer <code class="inline">/health</code> while realtime stayed dead.</p>
                 </div>
-                <p class="mode__apps"><strong>Desktop</strong> &mdash; Settings &rarr; <em>Gateway</em> &rarr; <em>Gateway Connection</em> &rarr; <em>Relay</em>, then enter the device domain. &middot; <strong>Mobile</strong> &mdash; the same device domain; ideal for on-the-go access to a home gateway. Relay only rewires the inbound path &mdash; the Nodes, the bots and the Gateway keep talking exactly as before.</p>
+                <p class="mode__apps" data-i18n-html="modeB.apps"><strong>Desktop</strong> &mdash; Settings &rarr; <em>Gateway</em> &rarr; <em>Gateway Connection</em> &rarr; <em>Relay</em>, then enter the device domain. &middot; <strong>Mobile</strong> &mdash; the same device domain; ideal for on-the-go access to a home gateway. Relay only rewires the inbound path &mdash; the Nodes, the bots and the Gateway keep talking exactly as before.</p>
               </div>
             </article>
           </div>
         </div>
 
-        <p class="start-hint">More in the upstream <a href="https://github.com/acowork/ACowork/docs/design/zh" target="_blank" rel="noopener">design docs</a> and <a href="https://github.com/acowork/ACowork/AGENTS.md" target="_blank" rel="noopener">AGENTS.md</a>.</p>
+        <p class="start-hint" data-i18n-html="start.hint">More in the upstream <a href="https://github.com/acowork/ACowork/docs/design/zh" target="_blank" rel="noopener">design docs</a> and <a href="https://github.com/acowork/ACowork/AGENTS.md" target="_blank" rel="noopener">AGENTS.md</a>.</p>
       </div>
     </section>
   </main>
@@ -520,17 +563,18 @@
     <div class="container footer__inner">
       <img class="footer__logo logo-swap logo-swap--light" src="assets/logo.svg" alt="ACowork" width="120" height="32" />
       <img class="footer__logo logo-swap logo-swap--dark" src="assets/logo-dark.svg" alt="" aria-hidden="true" width="120" height="32" />
-      <p class="footer__copy">&copy; <span id="year">2025</span> ACowork contributors &middot; Apache-2.0 &middot; Pronounced <em>A-Cowork</em>.</p>
-      <nav class="footer__links" aria-label="Footer">
+      <p class="footer__copy" data-i18n-html="footer.copy">&copy; <span id="year">2025</span> ACowork contributors &middot; Apache-2.0 &middot; Pronounced <em>A-Cowork</em>.</p>
+      <nav class="footer__links" aria-label="Footer" data-i18n-attr="aria-label:footer.aria">
         <a href="https://github.com/acowork/ACowork" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/acowork/ACowork/LICENSE" target="_blank" rel="noopener">License</a>
-        <a href="https://github.com/acowork/ACowork/AGENTS.md" target="_blank" rel="noopener">AGENTS.md</a>
-        <a href="https://hub.acowork.ai" target="_blank" rel="noopener">Bot Hub</a>
-        <a href="https://gallery.acowork.ai" target="_blank" rel="noopener">App Gallery</a>
+        <a href="https://github.com/acowork/ACowork/LICENSE" target="_blank" rel="noopener" data-i18n="footer.license">License</a>
+        <a href="https://github.com/acowork/ACowork/AGENTS.md" target="_blank" rel="noopener" data-i18n="footer.agents">AGENTS.md</a>
+        <a href="https://hub.acowork.ai" target="_blank" rel="noopener" data-i18n="footer.hub">Bot Hub</a>
+        <a href="https://gallery.acowork.ai" target="_blank" rel="noopener" data-i18n="footer.gallery">App Gallery</a>
       </nav>
     </div>
   </footer>
 
+  <script src="i18n.js" defer></script>
   <script src="main.js" defer></script>
 </body>
 </html>

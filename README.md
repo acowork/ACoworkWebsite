@@ -33,6 +33,8 @@ Then visit <http://localhost:8080>.
 ├── index.html         # Single-page site (Hero / Download / Features / Get Started / CTA)
 ├── styles.css         # All styles, color tokens, responsive, dark+light
 ├── main.js            # Nav scroll, mobile menu, year stamp, GitHub stars fetch
+├── i18n.js            # Locale detection, loading, DOM application, language switcher
+├── locales/           # One file per language (en / zh-CN / ja / ko)
 ├── _headers           # Cloudflare Pages response headers (security only)
 ├── assets/
 │   ├── logo.svg         # Brand mark (warm yellow → orange gradient)
@@ -46,6 +48,40 @@ Then visit <http://localhost:8080>.
 ├── LICENSE
 └── .gitignore
 ```
+
+## Localization (en · zh-CN · ja · ko)
+
+The site ships four languages. There is still no build step: every locale is a
+plain script in `locales/` that defines `window.ACOWORK_I18N`, and `i18n.js`
+loads the one it needs at runtime.
+
+| File | Purpose |
+|---|---|
+| `locales/<code>.js` | The strings for one language. `en.js` is the source of truth for the key set. |
+| `i18n.js` | Detects the locale, loads the file, applies it to the markup, owns the switcher. |
+
+How it works:
+
+- `index.html` keeps the **English** copy inline, so the page still reads
+  correctly with JavaScript disabled. Translatable nodes carry a
+  `data-i18n` (text), `data-i18n-html` (markup) or `data-i18n-attr`
+  (`attr:key` pairs) attribute; `i18n.js` overwrites them once the locale
+  file has arrived.
+- Locale choice: `?lang=zh-CN` wins, then the visitor's saved choice
+  (`localStorage`), then the browser language. A choice made with the
+  switcher is remembered under `acowork-lang`.
+- A non-English visitor must not see the English copy first, so the page
+  hides itself briefly (`html[data-i18n-pending]`) until the locale is
+  applied — with a 1.5 s failsafe in case a locale file fails to load.
+- The hero artwork is an SVG with hard-coded English labels. `i18n.js`
+  rewrites the labels and re-inlines the graphic as a data URI, so the
+  diagram is localised too.
+- `document.title`, the description/OG meta tags and `<html lang>` follow
+  the active language.
+
+Adding a language: copy `locales/en.js`, translate the values, register the
+code in the `LOCALES` array in `i18n.js` (plus the `OK` list in the inline
+detection script in `index.html`), and add a button to the switcher menu.
 
 ## Bots & Apps
 
