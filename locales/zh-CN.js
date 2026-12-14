@@ -55,8 +55,8 @@ window.ACOWORK_I18N = {
 
   "sec.features.eyebrow": "功能",
   "sec.features.title": "装好就能用的部分。",
-  "ft1.title": "先聊清楚，再放手让它去做",
-  "ft1.body": "分两个阶段：先用 <strong>Chat</strong> 把方案聊明白，再用 <strong>Execute</strong> 一口气执行到底。Chat 阶段不碰任何执行工具，只会聊天、读东西和做交接。",
+  "ft1.title": "同一个项目，人和 Bot 分工",
+  "ft1.body": "脏活累活归 Bot &mdash; 查资料、起草、改代码、跑任务。决策归人：定方向、做评审、批不批。项目、任务和文档放在同一个地方，人和 Bot 动的是同一份内容，实时同步，不用来回搬运。",
   "ft2.title": "声明式智能体",
   "ft2.body": "<code class=\"inline\">.bot</code> 包，清单 + 提示词 + 技能三件套，<strong>不带可执行代码</strong>，安装时验签。",
   "ft3.title": "一套协议，处处能跑",

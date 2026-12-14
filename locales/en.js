@@ -55,8 +55,8 @@ window.ACOWORK_I18N = {
 
   "sec.features.eyebrow": "Features",
   "sec.features.title": "What you get, out of the box.",
-  "ft1.title": "Talk it through, then let it run",
-  "ft1.body": "Two-stage sessions: <strong>Chat</strong> to shape the plan, <strong>Execute</strong> to run it end-to-end. The chat stage holds no execution tools &mdash; it can only talk, read, and hand off.",
+  "ft1.title": "One project, two kinds of work",
+  "ft1.body": "Bots do the grind &mdash; the reading, the drafting, the code changes, the task runs. You make the calls: the direction, the review, the approval. Project, tasks and documents live in the same place, so you and the bots are always working on the same content &mdash; nothing to copy back and forth.",
   "ft2.title": "Declarative bots",
   "ft2.body": "<code class=\"inline\">.bot</code> packages &mdash; manifest + prompts + skills, <strong>no executable code</strong>, signed and verified at install time.",
   "ft3.title": "Universal protocol",

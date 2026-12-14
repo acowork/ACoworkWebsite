@@ -54,8 +54,8 @@ window.ACOWORK_I18N = {
 
   "sec.features.eyebrow": "機能",
   "sec.features.title": "そのまま使える機能セット。",
-  "ft1.title": "話してから、任せる",
-  "ft1.body": "2段階のセッション。計画を作るのは <strong>Chat</strong>、実行するのは <strong>Execute</strong> です。Chat 段階は実行ツールを持たず、会話・読み取り・引き渡しだけができます。",
+  "ft1.title": "ひとつのプロジェクトで、人と Bot の役割分担",
+  "ft1.body": "雑務は Bot に &mdash; 調査、ドラフト、コード変更、タスク実行。判断は人に：方針の決定、レビュー、承認。项目・タスク・ドキュメントはひとつの場所にあり、人と Bot が触れているのは同じ内容。リアルタイムで同期されるので、往復でコピーを貼り付ける必要はありません。",
   "ft2.title": "宣言的なボット",
   "ft2.body": "<code class=\"inline\">.bot</code> パッケージ &mdash; マニフェスト + プロンプト + スキル。<strong>実行可能コードは含みません</strong>。インストール時に署名と検証が行われます。",
   "ft3.title": "ユニバーサルプロトコル",

@@ -54,8 +54,8 @@ window.ACOWORK_I18N = {
 
   "sec.features.eyebrow": "기능",
   "sec.features.title": "바로 쓸 수 있는 기능들.",
-  "ft1.title": "먼저 대화하고, 그다음 맡기세요",
-  "ft1.body": "두 단계 세션. <strong>Chat</strong>으로 계획을 다듬고 <strong>Execute</strong>로 끝까지 실행합니다. Chat 단계에는 실행 도구가 없으며, 대화·읽기·인계만 할 수 있습니다.",
+  "ft1.title": "하나의 프로젝트, 사람과 Bot의 역할 분담",
+  "ft1.body": "지루한 일은 Bot에게 &mdash; 조사, 초안, 코드 수정, 태스크 실행. 판단은 사람에게: 방향 결정, 리뷰, 승인. 프로젝트, 태스크, 문서는 한곳에 있고, 사람과 Bot이 만지고 있는 것은 같은 내용입니다. 실시간으로 동기되니 복사해 옮길 일이 없습니다.",
   "ft2.title": "선언적 봇",
   "ft2.body": "<code class=\"inline\">.bot</code> 패키지 &mdash; 매니페스트 + 프롬프트 + 스킬. <strong>실행 가능한 코드는 없고</strong>, 설치 시점에 서명과 무결성 검증을 수행합니다.",
   "ft3.title": "유니버설 프로토콜",
