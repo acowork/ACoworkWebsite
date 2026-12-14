@@ -29,8 +29,8 @@ window.ACOWORK_I18N = {
   "hero.caption": "<b>同一个工作区，两种角色。</b>你在应用、聊天、PM 和文档里指挥智能体，而智能体跑在你自己的设备上。",
 
   "philo.eyebrow": "理念",
-  "philo.title": "我们不是把智能体自动化，而是让它们像人一样做事。",
-  "philo.note": "自动化总想把人从流程里抽走。ACowork 偏偏反过来：不做子智能体，也没有需要你操心的编排树。想清楚，用 <code class=\"inline\">chat-session</code>；动手做，用 <code class=\"inline\">execute-session</code>。人始终在环里。",
+  "philo.title": "我们不是用 Bot 取代人，而是让人和 Bot 共用同一份计划、同一套流程、同一篇文档。",
+  "philo.note": "脏活累活交给 Bot &mdash; 查资料、起草、跑那些重复又费时的步骤。留给人的，是需要判断的地方：定方向、审结果、批不批。而且全过程都在同一个地方：一份项目计划、一条工作流、一篇文档，你和 Bot 的产出并排放着，不用隔着墙交接。",
 
   "dl.eyebrow": "下载",
   "dl.title": "挑一个平台。",

@@ -29,8 +29,8 @@ window.ACOWORK_I18N = {
   "hero.caption": "<b>One workspace, two sides.</b> You steer bots through the app, chat, PM and docs &mdash; the bots themselves run on your own devices.",
 
   "philo.eyebrow": "Philosophy",
-  "philo.title": "We&rsquo;re not automating bots. We&rsquo;re making them behave like people.",
-  "philo.note": "Automation tries to pull the human out of the loop. ACowork is designed the other way &mdash; no sub-bots, no orchestration trees to babysit. Just a <code class=\"inline\">chat-session</code> to think the work through, and an <code class=\"inline\">execute-session</code> to carry it out, with you in the loop.",
+  "philo.title": "We&rsquo;re not replacing people with bots. We&rsquo;re working in the same plan, the same workflow, the same document.",
+  "philo.note": "The grind goes to the bots &mdash; the reading, the drafting, the slow repetitive steps. What stays with you is the part that needs a person: the judgement calls, the approvals, the final say. And it all happens in one place &mdash; one project plan, one workflow, one document, with the bots&rsquo; work sitting right next to yours.",
 
   "dl.eyebrow": "Download",
   "dl.title": "Pick your platform.",
