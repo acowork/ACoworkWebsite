@@ -17,12 +17,14 @@
 const REPO = 'acowork/ACowork';
 const CACHE_SECONDS = 3600;
 
-// Asset names come from dev/common/release_assets.mjs:
+// Asset names come from dev/common/release_assets.mjs and the release workflow:
 //   acowork-desktop-<ver>-windows-x86_64.msi / -darwin-aarch64.dmg / -linux-x86_64.AppImage
+//   acowork-mobile-<ver>-android-arm64.apk
 const PICK = {
   windows: /-windows-x86_64\.msi$/,
   macos: /-darwin-[a-z0-9_]+\.dmg$/,
   linux: /-linux-x86_64\.AppImage$/,
+  android: /-android-arm64\.apk$/,
 };
 
 function json(body, status, cacheSeconds) {
