@@ -56,24 +56,29 @@
   // --- Latest release (graceful) ---
   // The version badge and the three desktop download cards follow the newest
   // published release, so shipping a release no longer needs a website edit.
-  // Data comes from this site's own /api/release (functions/api/release.js),
-  // which caches the GitHub answer at the edge — the browser never touches
-  // api.github.com for this. A missing endpoint (plain static preview) or a
-  // failed call leaves the authored values in the HTML untouched.
+  // The HTML carries the current values as authored fallback: a failed or
+  // rate-limited call leaves them untouched. Same unauthenticated
+  // api.github.com budget as the stars call above (60 calls/hour/IP) — the
+  // site deploys as static assets only, so there is no server side to proxy it.
   (function latestRelease() {
-    fetch('/api/release', { headers: { Accept: 'application/json' } })
+    const PICK = {
+      windows: /-windows-x86_64\.msi$/,
+      macos: /-darwin-[a-z0-9_]+\.dmg$/,
+      linux: /-linux-x86_64\.AppImage$/,
+    };
+    fetch('https://api.github.com/repos/' + REPO + '/releases/latest', {
+      headers: { Accept: 'application/vnd.github+json' },
+    })
       .then((r) => (r.ok ? r.json() : null))
       .then((rel) => {
-        if (!rel) return;
-        if (rel.version) {
-          document.querySelectorAll('.rel-version').forEach((el) => {
-            el.textContent = rel.version;
-          });
-        }
-        Object.keys(rel.downloads || {}).forEach((platform) => {
+        if (!rel || !rel.tag_name) return;
+        document.querySelectorAll('.rel-version').forEach((el) => {
+          el.textContent = rel.tag_name;
+        });
+        Object.keys(PICK).forEach((platform) => {
           const card = document.querySelector('[data-dl="' + platform + '"]');
-          const url = rel.downloads[platform];
-          if (card && url) card.href = url;
+          const asset = (rel.assets || []).find((a) => PICK[platform].test(a.name));
+          if (card && asset) card.href = asset.browser_download_url;
         });
       })
       .catch(() => { /* keep the authored version and links */ });
