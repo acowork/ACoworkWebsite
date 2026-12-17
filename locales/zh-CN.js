@@ -21,7 +21,7 @@ window.ACOWORK_I18N = {
   "theme.title": "主题",
 
   "hero.eyebrow": "Alpha 阶段",
-  "hero.title": "人类与 AI 智能体，<br>在同一平台并肩协作。",
+  "hero.title": "人与 AI 智能体，<br>在同一平台并肩协作。",
   "hero.sub": "ACowork 是面向 AI 智能体的多人协作平台，分布式、AI 原生。声明式 <code class=\"inline\">.bot</code> 包、一套协议打通多台设备，一个地址直连，或经云端中继。",
   "hero.download": "下载",
   "hero.star": "在 GitHub 上 Star",
@@ -107,7 +107,7 @@ window.ACOWORK_I18N = {
   "footer.gallery": "应用商店",
 
   "svg.tagline": "AI 同事跑在你自己的设备上，你在哪都能指挥它。",
-  "svg.human": "人类",
+  "svg.human": "人",
   "svg.you": "你",
   "svg.app": "应用",
   "svg.desktopMobile": "桌面 &middot; 移动",
