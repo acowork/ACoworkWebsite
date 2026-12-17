@@ -65,8 +65,11 @@
       .then((r) => (r.ok ? r.json() : null))
       .then((rel) => {
         if (!rel) return;
-        const verEl = document.getElementById('rel-version');
-        if (verEl && rel.version) verEl.textContent = rel.version;
+        if (rel.version) {
+          document.querySelectorAll('.rel-version').forEach((el) => {
+            el.textContent = rel.version;
+          });
+        }
         Object.keys(rel.downloads || {}).forEach((platform) => {
           const card = document.querySelector('[data-dl="' + platform + '"]');
           const url = rel.downloads[platform];
