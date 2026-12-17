@@ -56,29 +56,24 @@
   // --- Latest release (graceful) ---
   // The version badge and the three desktop download cards follow the newest
   // published release, so shipping a release no longer needs a website edit.
-  // The HTML carries the current values as authored fallback: a failed or
-  // rate-limited call leaves them untouched. Same unauthenticated
-  // api.github.com budget as the stars call above (60 calls/hour/IP) — the
-  // site deploys as static assets only, so there is no server side to proxy it.
+  // /api/release is a Cloudflare Worker route (worker.js) that caches the
+  // GitHub answer at the edge, so the browser never spends api.github.com's
+  // 60 calls/hour/IP. A missing endpoint (local preview) or a failed call
+  // leaves the values authored in the HTML untouched.
   (function latestRelease() {
-    const PICK = {
-      windows: /-windows-x86_64\.msi$/,
-      macos: /-darwin-[a-z0-9_]+\.dmg$/,
-      linux: /-linux-x86_64\.AppImage$/,
-    };
-    fetch('https://api.github.com/repos/' + REPO + '/releases/latest', {
-      headers: { Accept: 'application/vnd.github+json' },
-    })
+    fetch('/api/release', { headers: { Accept: 'application/json' } })
       .then((r) => (r.ok ? r.json() : null))
       .then((rel) => {
-        if (!rel || !rel.tag_name) return;
-        document.querySelectorAll('.rel-version').forEach((el) => {
-          el.textContent = rel.tag_name;
-        });
-        Object.keys(PICK).forEach((platform) => {
+        if (!rel) return;
+        if (rel.version) {
+          document.querySelectorAll('.rel-version').forEach((el) => {
+            el.textContent = rel.version;
+          });
+        }
+        Object.keys(rel.downloads || {}).forEach((platform) => {
           const card = document.querySelector('[data-dl="' + platform + '"]');
-          const asset = (rel.assets || []).find((a) => PICK[platform].test(a.name));
-          if (card && asset) card.href = asset.browser_download_url;
+          const url = rel.downloads[platform];
+          if (card && url) card.href = url;
         });
       })
       .catch(() => { /* keep the authored version and links */ });

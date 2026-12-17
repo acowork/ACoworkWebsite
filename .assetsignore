@@ -1,0 +1,10 @@
+# Never served as public files
+worker.js
+wrangler.jsonc
+.assetsignore
+README.md
+LICENSE
+.git/
+.cache/
+.assets/
+design/
