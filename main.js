@@ -53,6 +53,29 @@
       .catch(() => { /* keep default title */ });
   }
 
+  // --- Latest release (graceful) ---
+  // The version badge and the three desktop download cards follow the newest
+  // published release, so shipping a release no longer needs a website edit.
+  // Data comes from this site's own /api/release (functions/api/release.js),
+  // which caches the GitHub answer at the edge — the browser never touches
+  // api.github.com for this. A missing endpoint (plain static preview) or a
+  // failed call leaves the authored values in the HTML untouched.
+  (function latestRelease() {
+    fetch('/api/release', { headers: { Accept: 'application/json' } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((rel) => {
+        if (!rel) return;
+        const verEl = document.getElementById('rel-version');
+        if (verEl && rel.version) verEl.textContent = rel.version;
+        Object.keys(rel.downloads || {}).forEach((platform) => {
+          const card = document.querySelector('[data-dl="' + platform + '"]');
+          const url = rel.downloads[platform];
+          if (card && url) card.href = url;
+        });
+      })
+      .catch(() => { /* keep the authored version and links */ });
+  })();
+
   // --- Smooth-scroll for in-page anchors (fallback for browsers without :focus-visible support) ---
   document.querySelectorAll('a[href^="#"]').forEach((a) => {
     a.addEventListener('click', (e) => {
