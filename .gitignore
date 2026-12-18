@@ -34,3 +34,7 @@ pnpm-debug.log*
 
 # Agent runtime logs (never deployed, see .assetsignore)
 logs/
+
+# Internal ops runbooks (ESA console steps, account/site details) — local only
+# This repo is public; keep ops docs off it.
+deploy/
