@@ -54,7 +54,7 @@ async function release(request, env, ctx) {
     `https://api.github.com/repos/${REPO}/releases/latest`,
     { headers },
   );
-  // Never cache a failure: the next request should try again. The upstream
+  // Never cache a failure: the next request should try again — the upstream
   // message rides along because "github 403" alone does not say whether the
   // token is missing, under-scoped, or merely rate-limited.
   if (!upstream.ok) {
