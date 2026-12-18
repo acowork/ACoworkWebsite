@@ -307,14 +307,7 @@ a.dl-menu__item:hover { background: var(--bg-2); color: var(--text); }
 .dl-menu__spec { color: var(--text-mute); font-size: .78rem; text-align: right; }
 .dl-menu__spec code { color: inherit; }
 
-/* Only shown when the browser's own platform matches what the button offers. */
-.dl-detected {
-  padding: 3px 9px; border-radius: var(--radius-pill);
-  background: var(--accent-solid); color: var(--accent-ink);
-  font-size: .72rem; font-weight: 600;
-}
-/* The channel + version sit in the card head next to the "Detected" chip, so
-   both chips share one size instead of the version stretching across the card. */
+/* Channel + version chip in the card head next to the title. */
 .dl-meta {
   display: inline-flex; align-items: center; gap: .35em;
   padding: 3px 9px; border-radius: var(--radius-pill);
@@ -494,6 +487,11 @@ a.dl-menu__item:hover { background: var(--bg-2); color: var(--text); }
 .footer__inner { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 .footer__logo { height: 30px; width: auto; opacity: .8; }
 .footer__copy { color: var(--text-mute); font-size: .88rem; flex: 1; }
+/* ICP filing line: only revealed on the mainland host (see main.js). Sits on
+   its own row under the copyright + links, same muted scale. */
+.footer__icp { color: var(--text-mute); font-size: .8rem; flex: 1 0 100%; margin: 0; }
+.footer__icp a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.footer__icp a:hover { color: var(--text-dim); }
 .footer__links { display: flex; gap: 18px; flex-wrap: wrap; }
 .footer__links a { color: var(--text-dim); font-size: .88rem; }
 .footer__links a:hover { color: var(--text); }

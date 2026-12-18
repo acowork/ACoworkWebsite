@@ -31,3 +31,6 @@ pnpm-debug.log*
 # Misc
 .tmp/
 
+
+# Agent runtime logs (never deployed, see .assetsignore)
+logs/

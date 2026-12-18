@@ -6,7 +6,10 @@ The official marketing site for the **[ACowork](https://github.com/tranxon/ACowo
 
 - Pure static site: HTML5 + native CSS + vanilla JavaScript
 - No build step, no framework lock-in, no npm dependencies
-- Deployed to **Cloudflare Pages** (git-integrated, branch `main` → production)
+- Two edges from one repo: **acowork.ai** on Cloudflare Pages (git-integrated,
+  branch `main` → production) and **acowork.cn** on Aliyun ESA for the mainland.
+  The only per-site differences (canonical, ICP filing line) are resolved by
+  `scripts/deploy.mjs`; see [deploy/aliyun-esa.md](deploy/aliyun-esa.md).
 
 ## Local preview
 
@@ -35,6 +38,16 @@ Then visit <http://localhost:8080>.
 ├── main.js            # Nav scroll, mobile menu, year stamp, GitHub stars fetch
 ├── i18n.js            # Locale detection, loading, DOM application, language switcher
 ├── locales/           # One file per language (en / zh-CN / ja / ko)
+├── edge/
+│   ├── release.js       # /api/release logic, shared by both edges
+│   ├── cf.js            # Cloudflare entry (env.ASSETS, caches.default)
+│   └── esa.js           # Aliyun ESA entry (env is arg 3, no Cache API)
+├── scripts/
+│   └── deploy.mjs       # node scripts/deploy.mjs <cf|esa> — see deploy/aliyun-esa.md
+├── deploy/
+│   └── aliyun-esa.md    # Two-edge runbook: ESA setup, mirror, acceptance list
+├── esa.jsonc            # Aliyun ESA project config (entry + assets + routing)
+├── wrangler.jsonc       # Cloudflare Workers/Pages config
 ├── _headers           # Cloudflare Pages response headers (security only)
 ├── assets/
 │   ├── logo.svg         # Brand mark (warm yellow → orange gradient)

@@ -42,7 +42,6 @@ window.ACOWORK_I18N = {
   "dl.mobile.name": "Mobile App",
   "dl.mobile.desc": "Chat, approvals and tasks from your phone, joined to your Gateway as another node.",
   "dl.download": "Download",
-  "dl.detected": "Detected",
   "dl.other": "Other platforms",
   "dl.alpha": "Alpha",
   "dl.soon": "Coming soon",

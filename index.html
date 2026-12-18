@@ -17,6 +17,16 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="assets/collab-map.png" />
 
+  <!-- One repo, two edges: acowork.ai (Cloudflare) and acowork.cn (Aliyun ESA)
+       serve the same HTML. The hreflang pair is identical on both — it declares
+       the alternates, not the current page — while scripts/deploy.mjs repoints
+       the canonical and reveals the ICP filing line for the mainland copy.
+       Everything authored here is the international-site default. -->
+  <link rel="canonical" href="https://acowork.ai/" data-site="canonical" />
+  <link rel="alternate" hreflang="zh-CN" href="https://acowork.cn/" data-site="alt-cn" />
+  <link rel="alternate" hreflang="en" href="https://acowork.ai/" data-site="alt-ai" />
+  <link rel="alternate" hreflang="x-default" href="https://acowork.ai/" data-site="alt-x" />
+
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
@@ -25,7 +35,7 @@
   <link rel="preload" href="assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/JetBrainsMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=18" />
   <script>
   // Language: resolve the locale before the first paint.
   // ?lang= wins, then the visitor's saved choice, then the browser.
@@ -216,7 +226,6 @@
             <div class="dl-card__body">
               <div class="dl-card__head">
                 <h3><strong class="dl-name" data-i18n="dl.desktop.name">Desktop App</strong></h3>
-                <span class="dl-detected" data-dl-role="detected" hidden data-i18n="dl.detected">Detected</span>
                 <span class="dl-meta dl-meta--alpha"><span data-i18n="dl.alpha">Alpha</span> &middot; <span class="rel-version">v0.1.4</span></span>
               </div>
               <p class="dl-desc" data-i18n="dl.desktop.desc">The full client &mdash; chat, projects, docs and bots on your machine, with the local Gateway inside.</p>
@@ -259,7 +268,6 @@
             <div class="dl-card__body">
               <div class="dl-card__head">
                 <h3><strong class="dl-name" data-i18n="dl.gateway.name">Gateway Server</strong></h3>
-                <span class="dl-detected" data-dl-role="detected" hidden data-i18n="dl.detected">Detected</span>
                 <span class="dl-meta dl-meta--alpha"><span data-i18n="dl.alpha">Alpha</span> &middot; <span class="rel-version">v0.1.4</span></span>
               </div>
               <p class="dl-desc" data-i18n="dl.gateway.desc">Headless Gateway, Node and Runtime for a server or NAS. Unpack the bundle, start it, and point the clients at its address.</p>
@@ -293,7 +301,6 @@
             <div class="dl-card__body">
               <div class="dl-card__head">
                 <h3><strong class="dl-name" data-i18n="dl.mobile.name">Mobile App</strong></h3>
-                <span class="dl-detected" data-dl-role="detected" hidden data-i18n="dl.detected">Detected</span>
                 <span class="dl-meta dl-meta--alpha"><span data-i18n="dl.alpha">Alpha</span> &middot; <span class="rel-version">v0.1.4</span></span>
               </div>
               <p class="dl-desc" data-i18n="dl.mobile.desc">Chat, approvals and tasks from your phone, joined to your Gateway as another node.</p>
@@ -636,6 +643,13 @@
       <img class="footer__logo logo-swap logo-swap--light" src="assets/logo.svg" alt="ACowork" width="104" height="30" />
       <img class="footer__logo logo-swap logo-swap--dark" src="assets/logo-dark.svg" alt="" aria-hidden="true" width="104" height="30" />
       <p class="footer__copy" data-i18n-html="footer.copy">&copy; <span id="year">2025</span> ACowork contributors &middot; Apache-2.0 &middot; Pronounced <em>A-Cowork</em>.</p>
+      <!-- ICP filing is only required (and only meaningful) on the mainland
+           site; main.js reveals this on *.cn hosts. Kept in the markup rather
+           than injected so it survives a blocked script. -->
+      <p class="footer__icp" data-site-role="icp" hidden>
+        上海创科信智能科技有限公司 ·
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">沪ICP备2026066420号</a>
+      </p>
       <nav class="footer__links" aria-label="Footer" data-i18n-attr="aria-label:footer.aria">
         <a href="https://github.com/acowork/ACowork" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/acowork/ACowork/LICENSE" target="_blank" rel="noopener" data-i18n="footer.license">License</a>

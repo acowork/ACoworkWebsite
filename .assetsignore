@@ -1,10 +1,17 @@
-# Never served as public files
+# Never served as public files. Read by Cloudflare Pages, and by
+# scripts/deploy.mjs when it stages dist/ for either edge.
 worker.js
 wrangler.jsonc
+esa.jsonc
 .assetsignore
 README.md
 LICENSE
 .git/
 .cache/
 .assets/
+.tmp/
+logs/
 design/
+deploy/
+edge/
+scripts/

@@ -41,7 +41,6 @@ window.ACOWORK_I18N = {
   "dl.mobile.name": "モバイルアプリ",
   "dl.mobile.desc": "スマホでチャット・承認・タスク。もう1つのノードとして Gateway に接続します。",
   "dl.download": "ダウンロード",
-  "dl.detected": "自動検出",
   "dl.other": "その他のプラットフォーム",
   "dl.alpha": "Alpha",
   "dl.soon": "近日公開",

@@ -35,11 +35,20 @@
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  // --- Which site is this? ---
+  // One repo serves both edges: acowork.ai (Cloudflare) and acowork.cn
+  // (Aliyun ESA). Only the mainland host carries the ICP filing line, and it
+  // is the one place where a browser-side call to api.github.com is not going
+  // to come back in time. Everything else on the page is host-independent.
+  const IS_CN = /\.cn$/i.test(location.hostname);
+  const icpEl = document.querySelector('[data-site-role="icp"]');
+  if (icpEl) icpEl.hidden = !IS_CN;
+
   // --- GitHub stars (graceful) ---
   // Icon-only nav: surface the count on the GitHub link title/aria-label.
   const githubLink = document.getElementById('github-link');
   const REPO = 'acowork/ACowork';
-  if (githubLink) {
+  if (githubLink && !IS_CN) {
     fetch('https://api.github.com/repos/' + REPO, { headers: { Accept: 'application/vnd.github+json' } })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
@@ -77,7 +86,7 @@
     return null;
   }
 
-  const dlState = new Map();   // card -> {items, primary, osEl, badge, key}
+  const dlState = new Map();   // card -> {items, primary, osEl, key}
 
   function dlPick(card, want) {
     const st = dlState.get(card);
@@ -120,16 +129,14 @@
       const menu = card.querySelector('[data-dl-role="menu"]');
       const toggle = card.querySelector('[data-dl-role="toggle"]');
       const osEl = card.querySelector('[data-dl-role="os"]');
-      const badge = card.querySelector('[data-dl-role="detected"]');
       if (!primary || !menu || !toggle || !items.length) return;
-      dlState.set(card, { items, primary, menu, toggle, osEl, badge, key: null });
+      dlState.set(card, { items, primary, menu, toggle, osEl, key: null });
       dlOpen(card, false);
 
       // Windows-first for desktop, Linux-first for a server: a phone browser
       // has no desktop artifact to detect, and iOS has no build yet.
       const want = (saved && saved[type]) || (detected === 'ios' ? 'android' : detected) || DL_DEFAULT[type];
-      const picked = dlPick(card, want);
-      if (picked && detected && picked.dataset.dlPlatform === detected && badge) badge.hidden = false;
+      dlPick(card, want);
 
       toggle.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -140,7 +147,6 @@
         item.addEventListener('click', () => {
           dlPick(card, item.dataset.dlKey);
           dlOpen(card, false);
-          if (badge) badge.hidden = true;
           try {
             const next = JSON.parse(localStorage.getItem('acowork-dl') || '{}');
             next[type] = item.dataset.dlKey;
@@ -163,10 +169,11 @@
   // The version badge and every platform option inside the three cards follow
   // the newest published release, so shipping a release no longer needs a
   // website edit.
-  // /api/release is a Cloudflare Worker route (worker.js) that caches the
-  // GitHub answer at the edge, so the browser never spends api.github.com's
-  // 60 calls/hour/IP. A missing endpoint (local preview) or a failed call
-  // leaves the values authored in the HTML untouched.
+  // /api/release is an edge route — edge/cf.js on Cloudflare, edge/esa.js on
+  // Aliyun ESA, both wrapping edge/release.js — that caches the GitHub answer,
+  // so the browser never spends api.github.com's 60 calls/hour/IP. A missing
+  // endpoint (local preview) or a failed call leaves the values authored in
+  // the HTML untouched.
   (function latestRelease() {
     fetch('/api/release', { headers: { Accept: 'application/json' } })
       .then((r) => (r.ok ? r.json() : null))

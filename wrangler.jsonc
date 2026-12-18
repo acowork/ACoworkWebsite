@@ -2,7 +2,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "acoworkwebsite",
   "compatibility_date": "2026-12-01",
-  "main": "worker.js",
+  // The international site (acowork.ai). Cloudflare reads .assetsignore at the
+  // project root, so the repo itself is the asset directory — no staging step,
+  // and the git-integrated deploy keeps working. Aliyun ESA has no equivalent,
+  // which is why scripts/deploy.mjs stages dist/ for that target only.
+  "main": "./edge/cf.js",
   "assets": {
     "directory": ".",
     "binding": "ASSETS",

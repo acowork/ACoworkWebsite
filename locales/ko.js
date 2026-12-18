@@ -41,7 +41,6 @@ window.ACOWORK_I18N = {
   "dl.mobile.name": "모바일 앱",
   "dl.mobile.desc": "휴대폰에서 채팅, 승인, 작업. 또 다른 노드로 Gateway에 연결됩니다.",
   "dl.download": "다운로드",
-  "dl.detected": "감지됨",
   "dl.other": "다른 플랫폼",
   "dl.alpha": "Alpha",
   "dl.soon": "출시 예정",

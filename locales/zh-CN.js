@@ -42,7 +42,6 @@ window.ACOWORK_I18N = {
   "dl.mobile.name": "移动端",
   "dl.mobile.desc": "在手机上聊天、审批、看任务，作为一个节点接入你的 Gateway。",
   "dl.download": "下载",
-  "dl.detected": "已识别",
   "dl.other": "其他平台",
   "dl.alpha": "Alpha",
   "dl.soon": "即将推出",

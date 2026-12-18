@@ -1,0 +1,33 @@
+{
+  // Aliyun ESA — 函数和 Pages. Deployed with `npx esa-cli deploy` (see
+  // scripts/deploy.mjs). Config reference:
+  // https://github.com/aliyun/alibabacloud-esa-cli/blob/master/docs/Config_zh_CN.md
+  "name": "acowork-cn",
+
+  // Cloud build (console 导入 GitHub/Gitee) runs these. `stage` only produces
+  // dist/ from .assetsignore — there is nothing to install and nothing to
+  // compile, so installCommand stays empty and the same script the CLI uses
+  // stays the single definition of what is public.
+  "installCommand": "",
+  "buildCommand": "node scripts/deploy.mjs stage",
+
+  // The edge function. ESA bundles this with esbuild, so the shared
+  // edge/release.js import is inlined and needs no build step of its own.
+  "entry": "./edge/esa.js",
+
+  // Only the API path pays for a function invocation; everything else is
+  // served straight from the static assets. This is the ESA equivalent of
+  // wrangler.jsonc's run_worker_first.
+  "edgeFunctionFirst": ["/api/*"],
+
+  "assets": {
+    // Staged by scripts/deploy.mjs: the public surface of the repo only, so
+    // design/ and logs/ never reach the edge (Cloudflare gets the same
+    // treatment through .assetsignore).
+    "directory": "./dist",
+    // Exact-path matching: this is a single page plus files, not a SPA, and
+    // omitting notFoundStrategy keeps /api/* navigable by curl and by the
+    // monitoring probe.
+    "htmlHandling": "none"
+  }
+}
