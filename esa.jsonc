@@ -2,7 +2,10 @@
   // Aliyun ESA — 函数和 Pages. Deployed with `npx esa-cli deploy` (see
   // scripts/deploy.mjs). Config reference:
   // https://github.com/aliyun/alibabacloud-esa-cli/blob/master/docs/Config_zh_CN.md
-  "name": "acowork-cn",
+  // Must match the project the console created on GitHub import. A different
+  // name here makes `esa-cli deploy` create a *second* project that quietly
+  // diverges from the one serving acowork.cn.
+  "name": "acoworkwebsite",
 
   // Cloud build (console 导入 GitHub/Gitee) runs these. `stage` only produces
   // dist/ from .assetsignore — there is nothing to install and nothing to
