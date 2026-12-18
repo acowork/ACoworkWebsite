@@ -103,7 +103,6 @@ window.ACOWORK_I18N = {
 
   "footer.copy": "&copy; <span id=\"year\">2025</span> ACowork コントリビューター &middot; Apache-2.0 &middot; 読み方は <em>A-Cowork</em>。",
   "footer.license": "ライセンス",
-  "footer.agents": "AGENTS.md",
   "footer.aria": "フッター",
   "footer.hub": "Bot Hub",
   "footer.gallery": "アプリギャラリー",

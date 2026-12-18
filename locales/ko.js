@@ -103,7 +103,6 @@ window.ACOWORK_I18N = {
 
   "footer.copy": "&copy; <span id=\"year\">2025</span> ACowork 기여자 &middot; Apache-2.0 &middot; 읽는 법은 <em>A-Cowork</em>.",
   "footer.license": "라이선스",
-  "footer.agents": "AGENTS.md",
   "footer.aria": "푸터",
   "footer.hub": "Bot Hub",
   "footer.gallery": "앱 갤러리",

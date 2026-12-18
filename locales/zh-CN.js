@@ -104,7 +104,6 @@ window.ACOWORK_I18N = {
 
   "footer.copy": "&copy; <span id=\"year\">2025</span> ACowork 贡献者 &middot; Apache-2.0 &middot; 读作 <em>A-Cowork</em>。",
   "footer.license": "许可证",
-  "footer.agents": "AGENTS.md",
   "footer.aria": "页脚",
   "footer.hub": "Bot Hub",
   "footer.gallery": "应用商店",
