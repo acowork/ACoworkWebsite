@@ -12,7 +12,7 @@ flowchart LR
   CF -->|"acowork.ai"| U1["海外访客"]
   ESA -->|"acowork.cn"| U2["中国大陆访客"]
   CF -.->|"直链"| GH["GitHub Releases"]
-  ESA -.->|"GITHUB_PROXY 前缀（待配）"| GH
+  ESA -.->|"直链（GITHUB_PROXY 留空）"| GH
 ```
 
 ## 1. 仓库改动（本次已落）
@@ -83,7 +83,7 @@ bucket、维护同步流水线、还要盯 OSS 与 release 漂移，为了一个
 
 | 函数变量 | 用法 | 状态 |
 |---|---|---|
-| `GITHUB_PROXY` | 前缀加速：`<GITHUB_PROXY>/https://github.com/...` | 待配，取值见待办 |
+| `GITHUB_PROXY` | 前缀加速：`<GITHUB_PROXY>/https://github.com/...` | **暂不配**（2026-12 决定），留空即 GitHub 直链 |
 | `MIRROR_BASE` | 自有镜像：`<base>/releases/<tag>/<name>`，优先级高于上者 | 暂不配 |
 
 两者都不配时自动回落 GitHub 直链（`.ai` 侧永远如此）。
@@ -108,7 +108,7 @@ bucket、维护同步流水线、还要盯 OSS 与 release 漂移，为了一个
 
 ## 6. 待办
 
-- [ ] ESA 侧配函数变量 `GITHUB_PROXY`（加速站前缀）、`GITHUB_TOKEN`
+- [x] ESA 侧函数变量 `GITHUB_TOKEN`；`GITHUB_PROXY` 与 `MIRROR_BASE` 均留空（国内下载暂走 GitHub 直链）
 - [ ] `acowork.cn` 的 DNS 与备案主体核对（备案号：沪ICP备2026066420号 / 上海创科信智能科技有限公司）
 
 ## 7. 验收清单
@@ -116,8 +116,7 @@ bucket、维护同步流水线、还要盯 OSS 与 release 漂移，为了一个
 - [ ] `curl -I https://acowork.cn/` → 200、nosniff、HSTS、证书有效
 - [ ] `curl -s https://acowork.cn/ | grep -E 'canonical|footer__icp'` → canonical 是 `.cn` 且备案号**没有** `hidden`
 - [ ] `curl -s https://acowork.ai/ | grep -E 'canonical|footer__icp'` → canonical 是 `.ai` 且备案号带 `hidden`
-- [ ] `curl -s https://acowork.cn/api/release | jq '.version, .downloads.desktop["windows-msi"]'` → 加速域名的 URL
-- [ ] `curl -sI <加速URL>` → 200、`Content-Length` 与 GitHub 一致
+- [x] `curl -s https://acowork.cn/api/release | jq '.version, .downloads.desktop["windows-msi"]'` → GitHub 直链（当前预期值）
 - [ ] `https://acowork.ai/api/release` 仍返回 GitHub 直链（回归）
 - [ ] 大陆多地测速（bootcss/itdog）首屏 < 1.5s；移动/联通/电信均可达
 - [ ] 手机访问自动选中 Windows/macOS 按钮；切换平台后 localStorage 记住
