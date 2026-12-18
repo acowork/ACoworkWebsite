@@ -54,8 +54,17 @@ async function release(request, env, ctx) {
     `https://api.github.com/repos/${REPO}/releases/latest`,
     { headers },
   );
-  // Never cache a failure: the next request should try again.
-  if (!upstream.ok) return json({ error: `github ${upstream.status}` }, 502, 0);
+  // Never cache a failure: the next request should try again. The upstream
+  // message rides along because "github 403" alone does not say whether the
+  // token is missing, under-scoped, or merely rate-limited.
+  if (!upstream.ok) {
+    const detail = (await upstream.text().catch(() => '')).slice(0, 200);
+    return json(
+      { error: `github ${upstream.status}`, detail, token: Boolean(env.GITHUB_TOKEN) },
+      502,
+      0,
+    );
+  }
 
   const rel = await upstream.json();
   const assets = Array.isArray(rel.assets) ? rel.assets : [];
