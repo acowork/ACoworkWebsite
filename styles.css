@@ -484,15 +484,15 @@ a.dl-menu__item:hover { background: var(--bg-2); color: var(--text); }
   background: var(--bg-1);
   padding: 34px 0 40px;
 }
-.footer__inner { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.footer__inner { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
 .footer__logo { height: 30px; width: auto; opacity: .8; }
-.footer__copy { color: var(--text-mute); font-size: .88rem; flex: 1; }
-/* ICP filing line: only revealed on the mainland host (see main.js). Sits on
-   its own row under the copyright + links, same muted scale. */
-.footer__icp { color: var(--text-mute); font-size: .8rem; flex: 1 0 100%; order: 3; margin: 0; }
+.footer__copy { color: var(--text-mute); font-size: .88rem; }
+/* ICP filing line: only revealed on the mainland host (see main.js). Last
+   row of the stacked footer, same muted scale. */
+.footer__icp { color: var(--text-mute); font-size: .8rem; order: 3; margin: 0; }
 .footer__icp a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .footer__icp a:hover { color: var(--text-dim); }
-.footer__links { display: flex; gap: 18px; flex-wrap: wrap; order: 2; }
+.footer__links { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; order: 2; }
 .footer__links a { color: var(--text-dim); font-size: .88rem; }
 .footer__links a:hover { color: var(--text); }
 
@@ -529,8 +529,6 @@ a.dl-menu__item:hover { background: var(--bg-2); color: var(--text); }
   .manifesto__statement { font-size: 1.5rem; }
   .mode { padding: 20px 18px 22px; }
   .ft { padding: 20px 18px 22px; }
-  .footer__inner { flex-direction: column; text-align: center; }
-  .footer__copy { text-align: center; }
 }
 
 /* ==========================================================

@@ -102,7 +102,7 @@ window.ACOWORK_I18N = {
   "modeB.apps": "<strong>Desktop</strong> &mdash; Settings &rarr; <em>Gateway</em> &rarr; <em>Gateway Connection</em> &rarr; <em>Relay</em>, then enter the device domain. &middot; <strong>Mobile</strong> &mdash; the same device domain; ideal for on-the-go access to a home gateway. Relay only rewires the inbound path &mdash; the Nodes, the bots and the Gateway keep talking exactly as before.",
   "start.hint": "More in the upstream <a href=\"https://github.com/acowork/acowork/tree/master/docs/design/zh\" target=\"_blank\" rel=\"noopener\">design docs</a> and <a href=\"https://github.com/acowork/acowork/blob/master/AGENTS.md\" target=\"_blank\" rel=\"noopener\">AGENTS.md</a>.",
 
-  "footer.copy": "&copy; <span id=\"year\">2026</span> TranXon &middot; Apache-2.0 &middot; Pronounced <em>A-Cowork</em>.",
+  "footer.copy": "&copy; <span id=\"year\">2026</span> TranXon &middot; Apache-2.0",
   "footer.license": "License",
   "footer.aria": "Footer",
   "footer.hub": "Bot Hub",

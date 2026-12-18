@@ -101,7 +101,7 @@ window.ACOWORK_I18N = {
   "modeB.apps": "<strong>데스크톱</strong> &mdash; 설정 &rarr; <em>Gateway</em> &rarr; <em>Gateway 연결</em> &rarr; <em>Relay</em>에서 디바이스 도메인을 입력하세요. &middot; <strong>모바일</strong> &mdash; 같은 디바이스 도메인으로, 외출 중 집 Gateway에 접속하기 좋습니다. Relay는 수신 경로만 바꿀 뿐 Node와 봇, Gateway의 대화는 그대로입니다.",
   "start.hint": "자세한 내용은 상위 저장소의<a href=\"https://github.com/acowork/acowork/tree/master/docs/design/zh\" target=\"_blank\" rel=\"noopener\">설계 문서</a>와 <a href=\"https://github.com/acowork/acowork/blob/master/AGENTS.md\" target=\"_blank\" rel=\"noopener\">AGENTS.md</a>에 있습니다.",
 
-  "footer.copy": "&copy; <span id=\"year\">2026</span> TranXon &middot; Apache-2.0 &middot; 읽는 법은 <em>A-Cowork</em>.",
+  "footer.copy": "&copy; <span id=\"year\">2026</span> TranXon &middot; Apache-2.0",
   "footer.license": "라이선스",
   "footer.aria": "푸터",
   "footer.hub": "Bot Hub",

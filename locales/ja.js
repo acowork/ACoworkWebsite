@@ -101,7 +101,7 @@ window.ACOWORK_I18N = {
   "modeB.apps": "<strong>デスクトップ</strong> &mdash; 設定 &rarr; <em>Gateway</em> &rarr; <em>Gateway 接続</em> &rarr; <em>Relay</em> で、デバイスドメインを入力します。 &middot; <strong>モバイル</strong> &mdash; 同じデバイスドメインで、外出先から自宅の Gateway にアクセス的理想です。Relay は入室経路だけを差し替えます &mdash; Node、ボット、Gateway の会話はまったく変わりません。",
   "start.hint": "詳細は上流の<a href=\"https://github.com/acowork/acowork/tree/master/docs/design/zh\" target=\"_blank\" rel=\"noopener\">設計ドキュメント</a>と <a href=\"https://github.com/acowork/acowork/blob/master/AGENTS.md\" target=\"_blank\" rel=\"noopener\">AGENTS.md</a>にあります。",
 
-  "footer.copy": "&copy; <span id=\"year\">2026</span> TranXon &middot; Apache-2.0 &middot; 読み方は <em>A-Cowork</em>。",
+  "footer.copy": "&copy; <span id=\"year\">2026</span> TranXon &middot; Apache-2.0",
   "footer.license": "ライセンス",
   "footer.aria": "フッター",
   "footer.hub": "Bot Hub",

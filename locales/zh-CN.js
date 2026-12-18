@@ -102,7 +102,7 @@ window.ACOWORK_I18N = {
   "modeB.apps": "<strong>桌面端</strong>：设置 &rarr; <em>Gateway</em> &rarr; <em>Gateway 连接</em> &rarr; <em>中继</em>，填入设备域名。 &middot; <strong>移动端</strong>：同一个设备域名，外出时访问家里的 Gateway 很省事。中继只改写入站路径 &mdash; 节点、智能体和 Gateway 之间的对话一点没变。",
   "start.hint": "更多内容见上游的<a href=\"https://github.com/acowork/acowork/tree/master/docs/design/zh\" target=\"_blank\" rel=\"noopener\">设计文档</a>和 <a href=\"https://github.com/acowork/acowork/blob/master/AGENTS.md\" target=\"_blank\" rel=\"noopener\">AGENTS.md</a>。",
 
-  "footer.copy": "&copy; <span id=\"year\">2026</span> TranXon &middot; Apache-2.0 &middot; 读作 <em>A-Cowork</em>。",
+  "footer.copy": "&copy; <span id=\"year\">2026</span> TranXon &middot; Apache-2.0",
   "footer.license": "许可证",
   "footer.aria": "页脚",
   "footer.hub": "Bot Hub",
