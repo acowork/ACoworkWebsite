@@ -73,18 +73,33 @@ function json(body, status, cacheSeconds) {
  *
  * acowork.ai keeps downloading straight from GitHub. acowork.cn serves the
  * mainland, where a 100 MB installer off github.com is the real failure point
- * of the page — so when a mirror is configured (env.MIRROR_BASE, e.g.
- * https://dl.acowork.cn backed by OSS + CDN) and the request came in on a
- * .cn host, the link is rebuilt against the mirror instead.
+ * of the page. Two ways to fix that, both opt-in through the function's env:
  *
- * Built from tag + asset name rather than by rewriting browser_download_url,
- * so a change in GitHub's URL shape cannot silently produce 404s.
+ *   MIRROR_BASE  a mirror we own, laid out as <base>/releases/<tag>/<name>
+ *                (OSS + CDN). Takes precedence when both are set.
+ *   GITHUB_PROXY a prefix accelerator: the whole github.com URL is appended
+ *                to it, e.g. https://proxy.example/ + https://github.com/...
+ *                Zero hosting cost, but the package travels through a third
+ *                party. See the note below.
+ *
+ * Neither set — the default — is a plain GitHub link on both hosts.
+ *
+ * Whichever is used, the URL is rebuilt from tag + asset name rather than by
+ * rewriting browser_download_url, so a change in GitHub's URL shape cannot
+ * silently produce 404s.
  */
 export function downloadUrl(name, tag, host, env) {
-  const base = (env && env.MIRROR_BASE) || '';
+  const github = `https://github.com/${REPO}/releases/download/${tag}/${name}`;
   const domestic = /\.cn$/i.test(String(host || '').split(':')[0]);
-  if (!base || !domestic || !tag) return `https://github.com/${REPO}/releases/download/${tag}/${name}`;
-  return `${base.replace(/\/+$/, '')}/releases/${tag}/${name}`;
+  if (!domestic || !tag) return github;
+
+  const base = (env && env.MIRROR_BASE) || '';
+  if (base) return `${base.replace(/\/+$/, '')}/releases/${tag}/${name}`;
+
+  const proxy = (env && env.GITHUB_PROXY) || '';
+  if (proxy) return `${proxy.replace(/\/+$/, '')}/${github}`;
+
+  return github;
 }
 
 /**
