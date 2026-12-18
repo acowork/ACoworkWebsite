@@ -63,12 +63,18 @@ function isIgnored(rel, rules) {
  * to be in the served HTML — not only in the DOM after main.js runs — for the
  * regulator and for crawlers that do not execute JavaScript.
  *
+ * The sibling sites (Bot Hub, App Gallery) get the same treatment: they have
+ * their own acowork.cn aliases, so a visitor on the mainland is never handed
+ * a link back out to a .ai host.
+ *
  * The hreflang block is deliberately identical on both edges: it declares the
  * pair of alternates, not the current page.
  */
 function applySite(html) {
   let out = html.replace(/(<link rel="canonical" href=")[^"]*(")/, '$1https://acowork.cn/$2');
   out = out.replace(/<p class="footer__icp"([^>]*)\s+hidden>/, '<p class="footer__icp"$1>');
+  out = out.replace(/href="https:\/\/hub\.acowork\.ai"/g, 'href="https://hub.acowork.cn"');
+  out = out.replace(/href="https:\/\/gallery\.acowork\.ai"/g, 'href="https://gallery.acowork.cn"');
   return out;
 }
 
