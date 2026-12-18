@@ -2,7 +2,7 @@
    ACowork landing — clean-style
    Visual language synced with the desktop / mobile app:
    light surfaces, hairline dividers, one rounded radius scale,
-   soft ambient shadows, mint accent + amber brand.
+   soft ambient shadows, blue accent + amber brand.
    ========================================================== */
 
 :root {
@@ -11,8 +11,14 @@
   --brand-2:    #f0a92e;
   --brand-3:    #ff8a3d;
   --brand-grad: linear-gradient(135deg, #f7c948 0%, #f0a92e 55%, #ff8a3d 100%);
-  --mint:       #12b5a5;
-  --mint-soft:  #e3f6f1;
+  --accent:        #2563eb;   /* the desktop app's highlight blue */
+  /* --accent is what a link or a focus ring is drawn with, so it lightens in
+     dark mode; --accent-solid is the pill fill, which keeps the same blue in
+     both themes because the text on it is always white. */
+  --accent-solid:  #2563eb;
+  --accent-bright: #3b82f6;
+  --accent-ink:    #ffffff;   /* text on a solid accent pill */
+  --accent-soft:   #eaf1fe;   /* tinted surface, not a pill */
 
   /* surfaces */
   --bg:      #ffffff;
@@ -205,7 +211,7 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Conso
   color: var(--text-dim);
   font-size: .8rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
 }
-.eyebrow__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); }
+.eyebrow__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .eyebrow--center { justify-content: center; }
 
 .section { padding: 88px 0; }
@@ -229,33 +235,97 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Conso
 /* ========================================================== download */
 .dl-grid {
   display: grid; gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  align-items: stretch;
 }
 .dl-card {
-  display: block;
+  display: flex;
   background: var(--bg-1);
   border: 1px solid var(--line-2);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-soft);
-  transition: transform .18s ease, box-shadow .2s ease, border-color .2s ease;
+  transition: box-shadow .2s ease, border-color .2s ease;
 }
-.dl-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-card); border-color: var(--line-2); }
-.dl-card__body { padding: 20px 22px 22px; }
+.dl-card:hover { box-shadow: var(--shadow-card); border-color: var(--line-2); }
+/* an open panel must not fall behind the card to its right */
+.dl-card.is-open { position: relative; z-index: 10; }
+.dl-card__body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 0; width: 100%; }
+.dl-card__head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
 .dl-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+/* the head is a flex row: its own margin replaces the h3 margin so the chips
+   stay optically centered on the title instead of riding above it */
+.dl-card__head h3 { margin-bottom: 0; }
 .dl-name { font-weight: 700; }
 .dl-card p { color: var(--text-dim); font-size: .9rem; margin-bottom: 12px; }
+.dl-desc { color: var(--text-dim); font-size: .9rem; margin: 0 0 16px; flex: 1 1 auto; }
+
+/* Download control: the primary button is the detected platform, the chevron
+   opens the rest of them. Without JavaScript the menu is not collapsed at all
+   — it renders as the plain list under the button, so every artifact stays
+   reachable and the authored hrefs are what gets used. main.js marks the
+   document with .js-dl once it has wired the toggles. */
+.dl-pick { position: relative; display: flex; gap: 6px; margin-bottom: 14px; }
+.dl-pick__btn { flex: 1 1 auto; justify-content: flex-start; padding: 12px 16px; font-size: .92rem; }
+.dl-pick__os { font-weight: 700; }
+.dl-pick__toggle {
+  display: none;
+  flex: 0 0 auto; align-self: stretch; aspect-ratio: 1; padding: 0; cursor: pointer;
+  background: var(--bg-1); color: var(--text-dim);
+  border: 1px solid var(--line-2); border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-soft);
+  align-items: center; justify-content: center;
+  transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.js-dl .dl-pick__toggle { display: inline-flex; }
+.dl-pick__toggle:hover { transform: translateY(-1px); }
+.dl-pick__toggle:hover, .dl-card.is-open .dl-pick__toggle { background: var(--bg-2); color: var(--text); }
+.dl-pick__toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dl-card.is-open .dl-pick__toggle svg { transform: rotate(180deg); }
+.dl-pick__toggle svg { transition: transform .18s ease; }
+
+.dl-menu { display: flex; flex-direction: column; gap: 2px; }
+.js-dl .dl-menu {
+  position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 20;
+  max-height: 272px; overflow-y: auto; padding: 6px;
+  background: var(--bg-1); border: 1px solid var(--line-2);
+  border-radius: var(--radius); box-shadow: var(--shadow-card);
+}
+.js-dl .dl-menu[hidden] { display: none; }
+.dl-menu__item {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  width: 100%; padding: 8px 12px; text-decoration: none;
+  background: transparent; border: 0; border-radius: var(--radius-pill);
+  color: var(--text-dim); font-size: .88rem; text-align: left;
+}
+a.dl-menu__item { cursor: pointer; }
+a.dl-menu__item:hover { background: var(--bg-2); color: var(--text); }
+.dl-menu__item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.dl-menu__item.is-active { color: var(--text); font-weight: 600; }
+.dl-menu__item.is-active .dl-menu__os::after { content: '✓'; margin-left: 6px; color: var(--accent); font-size: .78rem; }
+.dl-menu__item[aria-disabled="true"] { color: var(--text-mute); opacity: .75; }
+.dl-menu__os { white-space: nowrap; }
+.dl-menu__spec { color: var(--text-mute); font-size: .78rem; text-align: right; }
+.dl-menu__spec code { color: inherit; }
+
+/* Only shown when the browser's own platform matches what the button offers. */
+.dl-detected {
+  padding: 3px 9px; border-radius: var(--radius-pill);
+  background: var(--accent-solid); color: var(--accent-ink);
+  font-size: .72rem; font-weight: 600;
+}
+/* The channel + version sit in the card head next to the "Detected" chip, so
+   both chips share one size instead of the version stretching across the card. */
 .dl-meta {
   display: inline-flex; align-items: center; gap: .35em;
-  padding: 4px 10px; border-radius: var(--radius-pill);
-  font-size: .76rem; font-weight: 600;
+  padding: 3px 9px; border-radius: var(--radius-pill);
+  font-size: .72rem; font-weight: 600;
 }
-.dl-meta--alpha { background: var(--mint-soft); color: #0b7c70; }
-.dl-meta--soon { background: var(--bg-3); color: var(--text-mute); }
+.dl-meta--alpha { background: var(--accent-solid); color: var(--accent-ink); }
 
 .dl-build { margin-top: 40px; }
 .dl-build__title { font-weight: 650; margin-bottom: 14px; }
 .dl-build__note { color: var(--text-mute); font-size: .9rem; margin-top: 14px; }
-.dl-build__note a { color: var(--mint); text-decoration: underline; text-underline-offset: 2px; }
+.dl-build__note a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 
 /* ========================================================== features */
 .ft-grid {
@@ -275,7 +345,7 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Conso
   display: inline-flex; align-items: center; justify-content: center;
   width: 46px; height: 46px; margin-bottom: 14px;
   border-radius: var(--radius-sm);
-  background: var(--mint-soft); color: #0b7c70;
+  background: var(--accent-solid); color: var(--accent-ink);
 }
 .ft__icon svg { width: 22px; height: 22px; }
 .ft h3 { font-size: 1.06rem; font-weight: 700; margin-bottom: 8px; }
@@ -336,7 +406,7 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Conso
 .tokenways__k {
   display: inline-block; margin-bottom: 6px;
   padding: 3px 10px; border-radius: var(--radius-pill);
-  background: var(--mint-soft); color: #0b7c70;
+  background: var(--accent-solid); color: var(--accent-ink);
   font-size: .76rem; font-weight: 700; letter-spacing: .03em;
 }
 .tokenways p { color: var(--text-dim); font-size: .9rem; }
@@ -344,7 +414,7 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Conso
 .tokenways__code { margin-top: 12px; }
 
 .start-hint { text-align: center; margin-top: 44px; color: var(--text-mute); font-size: .92rem; }
-.start-hint a { color: var(--mint); text-decoration: underline; text-underline-offset: 2px; }
+.start-hint a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 
 /* ========================================================== code / terminal */
 .code, .terminal {
@@ -429,7 +499,7 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Conso
 .footer__links a:hover { color: var(--text); }
 
 /* ========================================================== focus */
-:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ========================================================== dark scope */
 
@@ -509,7 +579,10 @@ html[data-theme="dark"] {
   --text:    hsl(0 0% 90%);
   --text-dim:hsl(0 0% 80%);
   --text-mute:hsl(0 0% 65%);
-  --mint-soft: hsl(166 45% 14%);
+  --accent:      hsl(217 92% 68%);
+  --accent-solid: hsl(221 72% 48%);
+  --accent-bright: hsl(217 92% 68%);
+  --accent-soft: hsl(222 40% 18%);
   --ok:      hsl(152 48% 52%);
   --warn:    hsl(45 96% 60%);
   --danger:  hsl(0 91% 71%);
@@ -527,7 +600,7 @@ html[data-theme="dark"] {
   transition: background .18s ease, color .18s ease;
 }
 .theme-toggle:hover { background: var(--bg-2); color: var(--text); }
-.theme-toggle:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .theme-toggle .icon-sun { display: none; }
 .theme-toggle .icon-moon { display: block; }
 html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
@@ -547,7 +620,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   transition: background .18s ease, color .18s ease, border-color .18s ease;
 }
 .lang__btn:hover, .lang.is-open .lang__btn { background: var(--bg-2); color: var(--text); }
-.lang__btn:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.lang__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .lang__globe { display: block; width: 16px; height: 16px; }
 .lang__current { letter-spacing: .02em; white-space: nowrap; }
 .lang__menu {
@@ -565,8 +638,8 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 }
 .lang__item:hover { background: var(--bg-2); color: var(--text); }
 .lang__item.is-active { color: var(--text); font-weight: 600; }
-.lang__item.is-active::after { content: '✓'; color: var(--mint); font-size: .8rem; }
-.lang__item:focus-visible { outline: 2px solid var(--mint); outline-offset: -2px; }
+.lang__item.is-active::after { content: '✓'; color: var(--accent); font-size: .8rem; }
+.lang__item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
 /* dark nav plate — the translucent white one reads as a glare band */
 html[data-theme="dark"] .nav { background: hsl(240 3.8% 8% / .78); }

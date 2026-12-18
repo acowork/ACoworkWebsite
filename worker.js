@@ -2,7 +2,10 @@
  * Cloudflare Worker for acoworkwebsite: the static site plus one route.
  *
  *   GET /api/release -> { "version": "v0.1.4",
- *                         "downloads": { "windows": "…msi", "macos": "…dmg", "linux": "…AppImage" } }
+ *                         "downloads": {
+ *                           "desktop": { "windows-msi": "…", "macos": "…", … },
+ *                           "gateway": { "linux": "…", … },
+ *                           "mobile":  { "android": "…" } } }
  *
  * Everything else is served straight from the static assets by Cloudflare
  * (wrangler.jsonc only routes /api/release through this script), so the page
@@ -17,14 +20,33 @@
 const REPO = 'acowork/ACowork';
 const CACHE_SECONDS = 3600;
 
-// Asset names come from dev/common/release_assets.mjs and the release workflow:
-//   acowork-desktop-<ver>-windows-x86_64.msi / -darwin-aarch64.dmg / -linux-x86_64.AppImage
+// Asset names come from dev/common/release_assets.mjs and the release workflow.
+// Grouped by what the visitor installs, not by OS: one release carries a
+// desktop installer, a headless core bundle (Gateway / Node on a machine
+// without the desktop app) and the mobile APK — several artifacts per OS.
+// The keys are the `data-dl-key` values of the cards in index.html.
+//   acowork-desktop-<ver>-windows-x86_64.msi / -setup.exe
+//   acowork-desktop-<ver>-darwin-aarch64.dmg
+//   acowork-desktop-<ver>-linux-x86_64.AppImage / .deb / .rpm
+//   acowork-core-<os>-<arch>.tar.gz
 //   acowork-mobile-<ver>-android-arm64.apk
 const PICK = {
-  windows: /-windows-x86_64\.msi$/,
-  macos: /-darwin-[a-z0-9_]+\.dmg$/,
-  linux: /-linux-x86_64\.AppImage$/,
-  android: /-android-arm64\.apk$/,
+  desktop: {
+    'windows-msi': /^acowork-desktop-.*-windows-x86_64\.msi$/,
+    'windows-exe': /^acowork-desktop-.*-windows-x86_64-setup\.exe$/,
+    'macos': /^acowork-desktop-.*-darwin-aarch64\.dmg$/,
+    'linux-appimage': /^acowork-desktop-.*-linux-x86_64\.AppImage$/,
+    'linux-deb': /^acowork-desktop-.*-linux-x86_64\.deb$/,
+    'linux-rpm': /^acowork-desktop-.*-linux-x86_64\.rpm$/,
+  },
+  gateway: {
+    'windows': /^acowork-core-windows-x86_64\.tar\.gz$/,
+    'macos': /^acowork-core-darwin-aarch64\.tar\.gz$/,
+    'linux': /^acowork-core-linux-x86_64\.tar\.gz$/,
+  },
+  mobile: {
+    'android': /^acowork-mobile-.*-android-arm64\.apk$/,
+  },
 };
 
 function json(body, status, cacheSeconds) {
@@ -69,9 +91,12 @@ async function release(request, env, ctx) {
   const rel = await upstream.json();
   const assets = Array.isArray(rel.assets) ? rel.assets : [];
   const downloads = {};
-  for (const [platform, re] of Object.entries(PICK)) {
-    const asset = assets.find((a) => re.test(a.name));
-    downloads[platform] = asset ? asset.browser_download_url : null;
+  for (const [kind, keys] of Object.entries(PICK)) {
+    downloads[kind] = {};
+    for (const [key, re] of Object.entries(keys)) {
+      const asset = assets.find((a) => re.test(a.name));
+      downloads[kind][key] = asset ? asset.browser_download_url : null;
+    }
   }
 
   const response = json(

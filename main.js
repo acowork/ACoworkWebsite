@@ -53,9 +53,116 @@
       .catch(() => { /* keep default title */ });
   }
 
+  // --- Download cards: one card per software type, one button per platform ---
+  // The cards are grouped by what a person is installing (desktop client,
+  // headless Gateway, phone), not by OS, because the three ship different
+  // artifacts for the same OS and a visitor's question is "which program do I
+  // need?", not "which chip does my laptop have?". The primary button carries
+  // the platform the browser reports; the chevron re-picks it. Everything the
+  // JS needs is in the markup (`data-dl-*` on the menu items), so the page
+  // still downloads something sensible with scripting off: the authored
+  // default href is the first item of each card.
+  const DL_DEFAULT = { desktop: 'windows-msi', gateway: 'linux', mobile: 'android' };
+
+  function detectPlatform() {
+    const ua = navigator.userAgent || '';
+    const data = navigator.userAgentData;
+    const name = ((data && data.platform) || '').toLowerCase();
+    // iPadOS reports as "Macintosh" unless it is asked for the mobile UA.
+    if (/ipad|iphone|ipod/.test(ua.toLowerCase())) return 'ios';
+    if (/android/.test(ua.toLowerCase())) return 'android';
+    if (name === 'windows' || /windows/.test(ua)) return 'windows';
+    if (name === 'macos' || /macintosh|mac os x/.test(ua)) return 'macos';
+    if (name === 'linux' || /x11|linux/.test(ua)) return 'linux';
+    return null;
+  }
+
+  const dlState = new Map();   // card -> {items, primary, osEl, badge, key}
+
+  function dlPick(card, want) {
+    const st = dlState.get(card);
+    if (!st) return;
+    const live = st.items.filter((el) => !el.hasAttribute('aria-disabled'));
+    // `want` is either an artifact key (a remembered choice) or a platform name
+    // (what the browser reports), and the two only agree by accident.
+    const picked = live.find((el) => el.dataset.dlKey === want)
+      || live.find((el) => el.dataset.dlPlatform === want)
+      || live.find((el) => el.classList.contains('is-active'))
+      || live[0];
+    if (!picked) return;
+    st.items.forEach((el) => el.classList.toggle('is-active', el === picked));
+    st.primary.href = picked.dataset.url || picked.getAttribute('href') || st.primary.href;
+    st.osEl.textContent = picked.dataset.dlLabel || '';
+    st.key = picked.dataset.dlKey;
+    return picked;
+  }
+
+  function dlOpen(card, open) {
+    const st = dlState.get(card);
+    if (!st) return;
+    st.menu.hidden = !open;
+    st.toggle.setAttribute('aria-expanded', String(open));
+    card.classList.toggle('is-open', open);
+  }
+
+  (function downloadCards() {
+    // The menus ship open in the markup so that a script-less visitor still
+    // sees every artifact; once the toggles exist, collapse them.
+    document.documentElement.classList.add('js-dl');
+    const detected = detectPlatform();
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem('acowork-dl') || 'null'); } catch (e) { saved = null; }
+
+    document.querySelectorAll('.dl-card[data-dl-type]').forEach((card) => {
+      const type = card.dataset.dlType;
+      const items = Array.from(card.querySelectorAll('.dl-menu__item'));
+      const primary = card.querySelector('[data-dl-role="primary"]');
+      const menu = card.querySelector('[data-dl-role="menu"]');
+      const toggle = card.querySelector('[data-dl-role="toggle"]');
+      const osEl = card.querySelector('[data-dl-role="os"]');
+      const badge = card.querySelector('[data-dl-role="detected"]');
+      if (!primary || !menu || !toggle || !items.length) return;
+      dlState.set(card, { items, primary, menu, toggle, osEl, badge, key: null });
+      dlOpen(card, false);
+
+      // Windows-first for desktop, Linux-first for a server: a phone browser
+      // has no desktop artifact to detect, and iOS has no build yet.
+      const want = (saved && saved[type]) || (detected === 'ios' ? 'android' : detected) || DL_DEFAULT[type];
+      const picked = dlPick(card, want);
+      if (picked && detected && picked.dataset.dlPlatform === detected && badge) badge.hidden = false;
+
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dlOpen(card, menu.hidden);
+      });
+      items.forEach((item) => {
+        if (item.tagName !== 'A') return;
+        item.addEventListener('click', () => {
+          dlPick(card, item.dataset.dlKey);
+          dlOpen(card, false);
+          if (badge) badge.hidden = true;
+          try {
+            const next = JSON.parse(localStorage.getItem('acowork-dl') || '{}');
+            next[type] = item.dataset.dlKey;
+            localStorage.setItem('acowork-dl', JSON.stringify(next));
+          } catch (e) { /* private mode: the choice just does not persist */ }
+        });
+      });
+    });
+
+    document.addEventListener('click', () => dlState.forEach((st) => dlOpen(st.menu.closest('.dl-card'), false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      dlState.forEach((st) => {
+        if (!st.menu.hidden) { dlOpen(st.menu.closest('.dl-card'), false); st.toggle.focus(); }
+      });
+    });
+  })();
+
   // --- Latest release (graceful) ---
-  // The version badge and the three desktop download cards follow the newest
-  // published release, so shipping a release no longer needs a website edit.
+  // The version badge and every platform option inside the three cards follow
+  // the newest published release, so shipping a release no longer needs a
+  // website edit.
   // /api/release is a Cloudflare Worker route (worker.js) that caches the
   // GitHub answer at the edge, so the browser never spends api.github.com's
   // 60 calls/hour/IP. A missing endpoint (local preview) or a failed call
@@ -70,10 +177,15 @@
             el.textContent = rel.version;
           });
         }
-        Object.keys(rel.downloads || {}).forEach((platform) => {
-          const card = document.querySelector('[data-dl="' + platform + '"]');
-          const url = rel.downloads[platform];
-          if (card && url) card.href = url;
+        const groups = rel.downloads || {};
+        dlState.forEach((st, card) => {
+          const urls = groups[card.dataset.dlType];
+          if (!urls) return;
+          st.items.forEach((item) => {
+            const url = urls[item.dataset.dlKey];
+            if (url) item.dataset.url = url;
+          });
+          dlPick(card, st.key);
         });
       })
       .catch(() => { /* keep the authored version and links */ });
