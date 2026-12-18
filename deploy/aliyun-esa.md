@@ -33,24 +33,37 @@ flowchart LR
 
 `node scripts/deploy.mjs cf --dry` 当前产出 24 个文件 / 734 KB。
 
-## 2. 站点接入（实际走的 CNAME，NS 被控制台挡住）
+## 2. 站点接入（实际走通的是 NS 接入）
 
 1. ESA 控制台开通「边缘安全加速」→ 选套餐（免费版仅 1 站点、无 SLA，正式建议基础版）。
 2. 站点管理 › 新增站点：`acowork.cn`，加速区域**中国内地**。
-3. **接入方式选 CNAME，不要选 NS。** 域名注册在万网、当前 NS 是 `dns13/dns14.hichina.com`，
-   而 ESA 分配的 NS 是 `*.ns.atrustdns.com`（同属阿里）——域名控制台的「修改 DNS 服务器」
-   弹窗会判定"当前已是阿里云 DNS，无需修改"，把提交当成空操作，确定键置灰。
-   已开工单要求协助切 NS；切通后可平滑迁到 NS 接入，代码侧零改动。
-4. 归属验证：云解析加 `TXT`，主机记录 `_esaauth`，记录值粘控制台给的 `verify_xxx`
-   （每个账号不同，必须用控制台显示的，不能手打）→ 回 ESA 点验证。**已通过。**
-5. Pages › 域名管理 › 添加 `www.acowork.cn` → 复制该域名**专属**的 CNAME 目标
-   （ESA 每域名生成唯一值，不可复用）。
-6. 云解析加两条：`www` → CNAME 指向第 5 步的值；`@` → 显性 URL 跳转
-   `https://www.acowork.cn/`（裸域不能 CNAME，这是标准解法）。
-7. SSL/TLS › 开边缘证书（CNAME 接入下 DCV 若不能自动通过，按提示补验证记录）+ 强制 HTTPS。
-8. 规则引擎/HTTP 响应头：`X-Content-Type-Options: nosniff`（`_headers` 只对 CF 生效）。
+3. 接入方式最终是 **NS**：CNAME 接入签不了根域证书，改走站点内「转换为 NS 接入模式」，
+   在域名控制台把 DNS 服务器改成 ESA 给的 `vosges/aegean.ns.atrustdns.com`。
+   切换前必须在 ESA 的「记录」页先建好 `www` 与 `@`，否则切过去全站 NXDOMAIN。
+4. 归属验证：云解析加 `TXT`，主机记录 `_esaauth`，记录值用控制台给的 `verify_xxx`。
+5. 函数和 Pages › `acoworkwebsite` › 域名管理 › 添加 `www.acowork.cn` 与 `acowork.cn`。
+6. SSL/TLS › 边缘证书 › 申请免费证书：域名框是**自动补全**，必须打全域名后点下拉项，
+   手打文字直接报「必须和站点匹配」。NS 接入下无需手工 DCV。
+7. 规则引擎/HTTP 响应头：`X-Content-Type-Options: nosniff`（`_headers` 只对 CF 生效）。
 
-顺序是硬约束：**站点激活 → 建 Pages → 绑域名**。Pages 的域名绑定只接受已接入的站点。
+顺序是硬约束：**站点激活 → 建 Pages → 绑域名 → 签证书**。
+
+### 2.1 子站接入（hub / gallery 的 `.cn` 别名）
+
+国内访客不应被送回 `.ai`，所以 `hub.acowork.cn`、`gallery.acowork.cn` 也接入同一站点。
+两个子站的站点由各自的仓库构建（`python tools/build-site.py`），ESA 云构建跑不了：
+
+| 仓库 | ESA 项目 | 分支 | 安装命令 | 构建命令 | 静态资源目录 |
+|---|---|---|---|---|---|
+| ACoworkWebsite | `acoworkwebsite` | `main` | — | — | `dist` |
+| ACoworkBotHub | `acoworkbothub` | `esa-pages` | `echo skip` | `echo skip` | `/` |
+| ACoworkAppGallery | `acoworkappgallery` | `esa-pages` | `echo skip` | `echo skip` | `/` |
+
+- `esa-pages` 是 CI 生成的**单提交快照分支**，由各仓库的 workflow 整条覆盖，不接收人工提交。
+- 国内站差异全部在快照里定稿：站内互链与锚文本换 `.cn`、canonical 换 `.cn`、备案号去掉 `hidden`。
+- 改完 ESA 构建参数后「重新构建」仍按旧参数跑，需要往 `main` 推一个提交让 CI 重发 `esa-pages`。
+- 证书：`hub.acowork.cn` / `gallery.acowork.cn` 要在「申请免费证书」里各自加进 SAN，否则
+  HTTPS 报 `SEC_E_WRONG_PRINCIPAL`（边缘返回的还是只有 ap/ex 域的证书）。
 
 ## 3. 部署与回滚
 
@@ -104,23 +117,25 @@ bucket、维护同步流水线、还要盯 OSS 与 release 漂移，为了一个
 | ICP 备案号 | 源文件里 `hidden`；esa 产物去掉 `hidden`，保证备案号出现在**服务端 HTML**里而不是等 JS——监管与爬虫都要能看到 |
 | GitHub star 取数 | `main.js` 在 `.cn` host 下直接跳过 `api.github.com`（国内会挂住，且它只影响 GitHub 图标的 title） |
 | 默认语言 | 未改：现有 pre-paint 逻辑已按 `navigator.languages` 命中 `zh` → `zh-CN`，国内访客默认就是中文；如需强制 `.cn` 恒为中文再说 |
-| 外链 | `hub.acowork.ai` / `gallery.acowork.ai` 在国内可达性未测，必要时给它们 `.cn` 别名并在 stage 时一并改写 |
+| 外链 | `applySite()` 把导航/页脚里的 `hub.acowork.ai`、`gallery.acowork.ai` 改写成 `.cn` 别名（已实现） |
 
 ## 6. 待办
 
 - [x] ESA 侧函数变量 `GITHUB_TOKEN`；`GITHUB_PROXY` 与 `MIRROR_BASE` 均留空（国内下载暂走 GitHub 直链）
-- [ ] `acowork.cn` 的 DNS 与备案主体核对（备案号：沪ICP备2026066420号 / 上海创科信智能科技有限公司）
+- [x] `acowork.cn` 的 DNS 与备案主体核对（备案号：沪ICP备2026066420号 / 上海创科信智能科技有限公司）
 
-## 7. 验收清单
+## 7. 验收清单（2026-12-18 实测）
 
-- [ ] `curl -I https://acowork.cn/` → 200、nosniff、HSTS、证书有效
-- [ ] `curl -s https://acowork.cn/ | grep -E 'canonical|footer__icp'` → canonical 是 `.cn` 且备案号**没有** `hidden`
-- [ ] `curl -s https://acowork.ai/ | grep -E 'canonical|footer__icp'` → canonical 是 `.ai` 且备案号带 `hidden`
-- [x] `curl -s https://acowork.cn/api/release | jq '.version, .downloads.desktop["windows-msi"]'` → GitHub 直链（当前预期值）
-- [ ] `https://acowork.ai/api/release` 仍返回 GitHub 直链（回归）
+- [x] `https://acowork.cn/` → 200，`Server: ESA`，证书有效
+- [x] `https://www.acowork.cn/` → 200，canonical 为 `https://acowork.cn/`，备案号无 `hidden`
+- [x] `https://acowork.ai/` → 200，canonical 为 `.ai`，备案号带 `hidden`（回归）
+- [x] `acowork.cn` 导航/页脚 → `hub.acowork.cn`、`gallery.acowork.cn`
+- [x] `https://hub.acowork.cn/` → 200，站内互链与 canonical 全 `.cn`
+- [x] `https://gallery.acowork.cn/` → 200，同上
+- [x] `/api/release` → v0.1.4，下载链接是 GitHub 直链（`GITHUB_PROXY` 留空时的预期值）
+- [ ] 规则引擎加 `X-Content-Type-Options: nosniff`（`_headers` 只对 CF 生效，ESA 侧还没配）
 - [ ] 大陆多地测速（bootcss/itdog）首屏 < 1.5s；移动/联通/电信均可达
 - [ ] 手机访问自动选中 Windows/macOS 按钮；切换平台后 localStorage 记住
-- [ ] push 一次 main：CF 与 ESA 各自自动部署成功
 
 ## 8. 风险
 
