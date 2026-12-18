@@ -489,10 +489,10 @@ a.dl-menu__item:hover { background: var(--bg-2); color: var(--text); }
 .footer__copy { color: var(--text-mute); font-size: .88rem; flex: 1; }
 /* ICP filing line: only revealed on the mainland host (see main.js). Sits on
    its own row under the copyright + links, same muted scale. */
-.footer__icp { color: var(--text-mute); font-size: .8rem; flex: 1 0 100%; margin: 0; }
+.footer__icp { color: var(--text-mute); font-size: .8rem; flex: 1 0 100%; order: 3; margin: 0; }
 .footer__icp a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .footer__icp a:hover { color: var(--text-dim); }
-.footer__links { display: flex; gap: 18px; flex-wrap: wrap; }
+.footer__links { display: flex; gap: 18px; flex-wrap: wrap; order: 2; }
 .footer__links a { color: var(--text-dim); font-size: .88rem; }
 .footer__links a:hover { color: var(--text); }
 
