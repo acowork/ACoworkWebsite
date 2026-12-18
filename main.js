@@ -47,7 +47,7 @@
   // --- GitHub stars (graceful) ---
   // Icon-only nav: surface the count on the GitHub link title/aria-label.
   const githubLink = document.getElementById('github-link');
-  const REPO = 'acowork/ACowork';
+  const REPO = 'acowork/acowork';
   if (githubLink && !IS_CN) {
     fetch('https://api.github.com/repos/' + REPO, { headers: { Accept: 'application/vnd.github+json' } })
       .then((r) => (r.ok ? r.json() : null))
