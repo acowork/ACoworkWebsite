@@ -28,9 +28,10 @@
     // design/ and logs/ never reach the edge (Cloudflare gets the same
     // treatment through .assetsignore).
     "directory": "./dist",
-    // Exact-path matching: this is a single page plus files, not a SPA, and
-    // omitting notFoundStrategy keeps /api/* navigable by curl and by the
-    // monitoring probe.
-    "htmlHandling": "none"
+    // autoTrailingSlash is what maps "/" onto index.html. "none" matches paths
+    // literally, and there is no file named "" — the site 404s on its own root.
+    // notFoundStrategy stays unset on purpose: it is an SPA fallback, and it
+    // also suppresses the edge function for navigations (see deploy doc).
+    "htmlHandling": "autoTrailingSlash"
   }
 }
