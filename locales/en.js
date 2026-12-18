@@ -100,7 +100,7 @@ window.ACOWORK_I18N = {
   "step.device": "Device id",
   "step.device.note": "The tunnel mints a device id on first connect and keeps it in <code class=\"inline\">relay_identity.json</code>. Read it from the Gateway&rsquo;s <code class=\"inline\">/api/relay/status</code>, or straight from the Desktop settings panel. The client address is that id plus your relay domain: <code class=\"inline\">https://&lt;gw-id&gt;.relay.example.com</code>. A relay address is always <code class=\"inline\">https://</code> &mdash; it carries the WSS MQTT bridge, and a plain-http address would answer <code class=\"inline\">/health</code> while realtime stayed dead.",
   "modeB.apps": "<strong>Desktop</strong> &mdash; Settings &rarr; <em>Gateway</em> &rarr; <em>Gateway Connection</em> &rarr; <em>Relay</em>, then enter the device domain. &middot; <strong>Mobile</strong> &mdash; the same device domain; ideal for on-the-go access to a home gateway. Relay only rewires the inbound path &mdash; the Nodes, the bots and the Gateway keep talking exactly as before.",
-  "start.hint": "More in the upstream <a href=\"https://github.com/acowork/acowork/tree/master/docs/design/zh\" target=\"_blank\" rel=\"noopener\">design docs</a> and <a href=\"https://github.com/acowork/acowork/blob/master/AGENTS.md\" target=\"_blank\" rel=\"noopener\">AGENTS.md</a>.",
+  "start.hint": "More in the upstream <a href=\"https://github.com/acowork/acowork/tree/master/docs/design/zh\" target=\"_blank\" rel=\"noopener\">design docs</a>.",
 
   "footer.copy": "&copy; <span id=\"year\">2026</span> TranXon &middot; Apache-2.0",
   "footer.license": "License",

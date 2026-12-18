@@ -100,7 +100,7 @@ window.ACOWORK_I18N = {
   "step.device": "设备 ID",
   "step.device.note": "隧道第一次连上时会生成一个设备 ID，存进 <code class=\"inline\">relay_identity.json</code>。可以从 Gateway 的 <code class=\"inline\">/api/relay/status</code> 读，也可以直接在桌面端设置面板里看。客户端地址就是这个 ID 加上你的中继域名：<code class=\"inline\">https://&lt;gw-id&gt;.relay.example.com</code>。中继地址必须是 <code class=\"inline\">https://</code> &mdash; 它承载 WSS 的 MQTT 桥接，换成 http 的话 <code class=\"inline\">/health</code> 照样应答，实时通道却是死的。",
   "modeB.apps": "<strong>桌面端</strong>：设置 &rarr; <em>Gateway</em> &rarr; <em>Gateway 连接</em> &rarr; <em>中继</em>，填入设备域名。 &middot; <strong>移动端</strong>：同一个设备域名，外出时访问家里的 Gateway 很省事。中继只改写入站路径 &mdash; 节点、智能体和 Gateway 之间的对话一点没变。",
-  "start.hint": "更多内容见上游的<a href=\"https://github.com/acowork/acowork/tree/master/docs/design/zh\" target=\"_blank\" rel=\"noopener\">设计文档</a>和 <a href=\"https://github.com/acowork/acowork/blob/master/AGENTS.md\" target=\"_blank\" rel=\"noopener\">AGENTS.md</a>。",
+  "start.hint": "更多内容见上游的<a href=\"https://github.com/acowork/acowork/tree/master/docs/design/zh\" target=\"_blank\" rel=\"noopener\">设计文档</a>。",
 
   "footer.copy": "&copy; <span id=\"year\">2026</span> TranXon &middot; Apache-2.0",
   "footer.license": "许可证",

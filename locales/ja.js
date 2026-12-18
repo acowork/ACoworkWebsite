@@ -99,7 +99,7 @@ window.ACOWORK_I18N = {
   "step.device": "デバイス ID",
   "step.device.note": "トンネルは初回接続時にデバイス ID を発行し、<code class=\"inline\">relay_identity.json</code> に保存します。Gateway の <code class=\"inline\">/api/relay/status</code> から読むか、デスクトップの設定パネルで確認してください。クライアントのアドレスは、この ID にリレードメインを加えたものです: <code class=\"inline\">https://&lt;gw-id&gt;.relay.example.com</code>。リレーアドレスは常に <code class=\"inline\">https://</code> です &mdash; WSS の MQTT ブリッジを運ぶためで、http だと <code class=\"inline\">/health</code> には応答してもリアルタイムは止まります。",
   "modeB.apps": "<strong>デスクトップ</strong> &mdash; 設定 &rarr; <em>Gateway</em> &rarr; <em>Gateway 接続</em> &rarr; <em>Relay</em> で、デバイスドメインを入力します。 &middot; <strong>モバイル</strong> &mdash; 同じデバイスドメインで、外出先から自宅の Gateway にアクセス的理想です。Relay は入室経路だけを差し替えます &mdash; Node、ボット、Gateway の会話はまったく変わりません。",
-  "start.hint": "詳細は上流の<a href=\"https://github.com/acowork/acowork/tree/master/docs/design/zh\" target=\"_blank\" rel=\"noopener\">設計ドキュメント</a>と <a href=\"https://github.com/acowork/acowork/blob/master/AGENTS.md\" target=\"_blank\" rel=\"noopener\">AGENTS.md</a>にあります。",
+  "start.hint": "詳細は上流の<a href=\"https://github.com/acowork/acowork/tree/master/docs/design/zh\" target=\"_blank\" rel=\"noopener\">設計ドキュメント</a>にあります。",
 
   "footer.copy": "&copy; <span id=\"year\">2026</span> TranXon &middot; Apache-2.0",
   "footer.license": "ライセンス",
