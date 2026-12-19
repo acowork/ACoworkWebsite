@@ -126,7 +126,9 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Conso
 .nav__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
 /* ========================================================== hero */
-.hero { position: relative; padding: 72px 0 72px; isolation: isolate; overflow: hidden; }
+/* fill the first screen and center the row, so top/bottom gutters match */
+.hero { position: relative; padding: 40px 0; isolation: isolate; overflow: hidden;
+  min-height: calc(100vh - 64px); display: grid; align-content: center; }
 .hero__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 /* fine dot grid — the app's "canvas" texture, quiet enough to read text on */
 .hero__grid {
@@ -160,7 +162,9 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Conso
   padding: 10px;
   overflow: hidden;
 }
-.hero__map img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+/* portrait map (920×1170): cap height so the card fits the first screen;
+   the SVG is transparent, so `contain` letterboxes onto the card bg */
+.hero__map img { display: block; width: 100%; height: auto; max-height: min(calc(100vh - 300px), 560px); object-fit: contain; border-radius: var(--radius); }
 .hero__map figcaption {
   display: block;
   padding: 12px 14px 6px;
@@ -503,6 +507,7 @@ a.dl-menu__item:hover { background: var(--bg-2); color: var(--text); }
 
 /* ========================================================== responsive */
 @media (max-width: 980px) {
+  .hero { min-height: 0; display: block; }
   .hero__inner { grid-template-columns: 1fr; gap: 40px; }
   .hero__copy { max-width: none; }
   .hero__map { max-width: 560px; margin-inline: auto; }
@@ -511,7 +516,7 @@ a.dl-menu__item:hover { background: var(--bg-2); color: var(--text); }
 @media (max-width: 760px) {
   .container { width: calc(100% - 32px); }
   .section { padding: 60px 0; }
-  .hero { padding: 48px 0 56px; }
+  .hero { padding: 40px 0; }
   .nav__links {
     display: none; position: absolute; top: 64px; left: 0; right: 0;
     flex-direction: column; gap: 2px;
