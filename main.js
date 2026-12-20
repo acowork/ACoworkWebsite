@@ -190,7 +190,12 @@
           if (!urls) return;
           st.items.forEach((item) => {
             const url = urls[item.dataset.dlKey];
-            if (url) item.dataset.url = url;
+            if (!url) return;
+            item.dataset.url = url;
+            // The menu entries are <a> too: leaving their authored href (the
+            // version the HTML was written with) makes every option except the
+            // primary button download last release's file.
+            if (item.tagName === 'A') item.href = url;
           });
           dlPick(card, st.key);
         });
