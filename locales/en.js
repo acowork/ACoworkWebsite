@@ -21,7 +21,7 @@ window.ACOWORK_I18N = {
   "theme.title": "Theme",
 
   "hero.eyebrow": "Now in Alpha",
-  "hero.title": "One platform for <span class=\"grad-text\">humans &amp; AI bots</span> to ship work together.",
+  "hero.title": "One platform for <span class=\"ink-human\">humans</span> &amp; <span class=\"ink-bot\">AI bots</span> to ship work together.",
   "hero.sub": "ACowork is a multi-user, distributed, AI-native collaboration platform. Declarative <code class=\"inline\">.bot</code> packages, multiple devices on one protocol, one address or a cloud relay.",
   "hero.download": "Download",
   "hero.star": "Star on GitHub",
@@ -119,7 +119,7 @@ window.ACOWORK_I18N = {
   "svg.planTrack": "plan &amp; track",
   "svg.doc": "DOC",
   "svg.writeShare": "write &amp; share",
-  "svg.bot": "BOT",
+  "svg.bot": "BOTS",
   "svg.pc": "PC",
   "svg.desktops": "desktops",
   "svg.phone": "PHONE",

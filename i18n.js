@@ -171,7 +171,7 @@
     'plan & track': 'svg.planTrack',
     'DOC': 'svg.doc',
     'write & share': 'svg.writeShare',
-    'BOT': 'svg.bot',
+    'BOTS': 'svg.bot',
     'PC': 'svg.pc',
     'desktops': 'svg.desktops',
     'PHONE': 'svg.phone',

@@ -20,7 +20,7 @@ window.ACOWORK_I18N = {
   "theme.title": "테마",
 
   "hero.eyebrow": "Alpha 단계",
-  "hero.title": "사람과 AI 봇이<br><span class=\"grad-text\">하나의 플랫폼</span>에서 함께 일합니다.",
+  "hero.title": "<span class=\"ink-human\">사람</span>과 <span class=\"ink-bot\">AI 봇</span>이<br><span class=\"grad-text\">하나의 플랫폼</span>에서 함께 일합니다.",
   "hero.sub": "ACowork는 AI 봇을 위한 다중 사용자·분산형·AI 네이티브 협업 플랫폼입니다. 선언적 <code class=\"inline\">.bot</code> 패키지, 하나의 프로토콜로 여러 대바, 하나의 주소 또는 클라우드 릴레이.",
   "hero.download": "다운로드",
   "hero.star": "GitHub에서 Star",

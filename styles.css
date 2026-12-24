@@ -5,36 +5,75 @@
    soft ambient shadows, blue accent + amber brand.
    ========================================================== */
 
+/* Self-hosted Variable Fonts.
+   These two @font-face blocks are what make the family names below real:
+   index.html preloads both files, and the stack lists them by name. Without
+   a declaration the preload is dead weight and every visitor silently falls
+   back to their OS UI font, so the landing renders differently per machine —
+   and differently from the hub / gallery subsites, which do declare them. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('assets/fonts/Inter-Variable.woff2') format('woff2-variations'),
+       url('assets/fonts/Inter-Variable.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('assets/fonts/JetBrainsMono-Variable.woff2') format('woff2-variations'),
+       url('assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');
+}
+
 :root {
-  /* brand */
+  /* brand — the logo's amber, unchanged: it belongs to the mark, not to the UI. */
   --brand-1:    #f7c948;
   --brand-2:    #f0a92e;
   --brand-3:    #ff8a3d;
   --brand-grad: linear-gradient(135deg, #f7c948 0%, #f0a92e 55%, #ff8a3d 100%);
-  --accent:        #2563eb;   /* the desktop app's highlight blue */
+  /* theme — the quiet blue ramp. Same hue family as the app's highlight, but
+     pulled from 83% down to ~55% saturation and a narrow lightness span, so
+     nothing on the page shouts. Stops are close together on purpose: a wide
+     gradient is what reads as "loud" rather than the hue itself. */
+  --theme-1: #2f6ba4;
+  --theme-2: #3478b8;
+  --theme-3: #4a86bd;
+  --theme-grad: linear-gradient(135deg, #2f6ba4 0%, #3478b8 55%, #4a86bd 100%);
+  --accent:        #3478b8;   /* steel blue, ~56% sat */
   /* --accent is what a link or a focus ring is drawn with, so it lightens in
      dark mode; --accent-solid is the pill fill, which keeps the same blue in
      both themes because the text on it is always white. */
-  --accent-solid:  #2563eb;
-  --accent-bright: #3b82f6;
+  --accent-solid:  #3478b8;
+  --accent-bright: #5c92c4;
   --accent-ink:    #ffffff;   /* text on a solid accent pill */
-  --accent-soft:   #eaf1fe;   /* tinted surface, not a pill */
+  --accent-soft:   #eaf0f6;   /* tinted surface, not a pill */
 
-  /* surfaces */
-  --bg:      #ffffff;
+  /* the two actors of the collab diagram, as text-safe inks: a human reads
+     warm, a bot reads blue. Mirrors assets/collab-map*.svg so the headline
+     teaches the same legend as the picture. */
+  --human:     #b8860b;
+  --human-ink: #a8790a;
+  --human-grad: linear-gradient(135deg, #c9971a 0%, #b8860b 55%, #a8790a 100%);
+
+  /* surfaces — a cool off-white page, white cards: pure #fff under a saturated
+     blue is what makes the accent glare. */
+  --bg:      #f9fafb;
   --bg-1:    #ffffff;
-  --bg-2:    #f7f8fa;   /* panels */
+  --bg-2:    #f2f4f7;   /* panels */
   --bg-3:    #eceef2;   /* inset / code */
-  --line:    #ececef;   /* hairline divider */
-  --line-2:  #e1e4ea;   /* container edge */
+  --line:    #e8eaee;   /* hairline divider */
+  --line-2:  #dfe3e9;   /* container edge */
 
-  /* text */
-  --text:      #171719;
-  --text-dim:  #4d5663;
-  --text-mute: #7a8290;
+  /* text — ink carries a blue cast (#172033), not neutral black */
+  --text:      #172033;
+  --text-dim:  #475467;
+  --text-mute: #7a8699;
 
   /* code */
-  --ok: #1d8a5a;
+  --ok: #3f7a5e;
 
   /* one radius scale - mirrors the desktop/mobile clean-style tiers
      sm (10px): inline code, tags, chips
@@ -68,7 +107,17 @@ html { scroll-behavior: smooth; }
 html[data-i18n-pending] body { visibility: hidden; }
 body {
   margin: 0;
-  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* Same priority as the desktop app (globals.css): the platform UI font
+     first, so Apple visitors get SF Pro and Windows visitors Segoe UI —
+     the reference look. Inter is the self-hosted fallback that keeps every
+     other platform on one SF-like face instead of DejaVu/Noto defaults, and
+     the CJK tail is declared explicitly because this site ships zh/ja/ko. */
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Inter', system-ui,
+    "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "PingFang SC", "Hiragino Sans GB", "Hiragino Kaku Gothic ProN", "Yu Gothic",
+    "Microsoft YaHei", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR",
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   color: var(--text);
   background: var(--bg);
   line-height: 1.6;
@@ -89,17 +138,20 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Conso
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   background: rgba(255,255,255,.72);
-  border-bottom: 1px solid transparent;
-  transition: border-color .2s ease, background .2s ease;
+  /* the hairline is always on, not only after scroll: it is what keeps the
+     sticky bar separate from the hero, and it costs nothing visually */
+  border-bottom: 1px solid var(--line);
+  transition: background .2s ease;
 }
-.nav.is-scrolled { background: rgba(255,255,255,.94); border-bottom-color: var(--line); }
+.nav.is-scrolled { background: rgba(255,255,255,.94); }
 .nav__inner { display: flex; align-items: center; gap: 24px; height: 64px; }
 .nav__brand { display: flex; align-items: center; }
 .nav__logo  { height: 38px; width: auto; }
 .nav__links { display: flex; gap: 6px; margin-left: 20px; flex: 1; }
 .nav__links a {
-  color: var(--text-dim); font-size: .94rem; font-weight: 500;
-  padding: 8px 14px; border-radius: var(--radius-pill);
+  /* roomier, lighter labels: 16px regular reads calmer than 15px/500 */
+  color: var(--text-dim); font-size: 1rem; font-weight: 400;
+  padding: 8px 16px; border-radius: var(--radius-pill);
   transition: color .18s ease, background .18s ease;
 }
 .nav__links a:hover { color: var(--text); background: var(--bg-2); }
@@ -133,7 +185,7 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Conso
 /* fine dot grid — the app's "canvas" texture, quiet enough to read text on */
 .hero__grid {
   position: absolute; inset: 0;
-  background-image: radial-gradient(circle, rgba(23,23,25,.10) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(23,32,51,.085) 1px, transparent 1px);
   background-size: 22px 22px;
   pointer-events: none;
   mask-image: radial-gradient(circle at 62% 42%, #000 0%, transparent 68%);
@@ -143,7 +195,15 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Conso
 .hero__copy { max-width: 560px; }
 .hero__title { font-size: clamp(2.2rem, 4.4vw, 3.4rem); font-weight: 800; margin: 18px 0 16px; }
 .grad-text {
-  background: var(--brand-grad);
+  background: var(--theme-grad);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}/* headline legend: warm = human, blue = bot (blue rides the theme gradient) */
+.ink-human {
+  background: var(--human-grad);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ink-bot {
+  background: var(--theme-grad);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .hero__sub { color: var(--text-dim); font-size: 1.08rem; max-width: 520px; }
@@ -155,16 +215,19 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Conso
 .hero__map {
   position: relative;
   display: block; width: 100%; margin: 0;
-  background: var(--bg-1);
-  border: 1px solid var(--line-2);
+  /* the map is supporting art, not the hero: no frame, no lift shadow,
+     only the plate behind it (and only in dark, where the SVG needs one) */
+  background: transparent;
+  border: 0;
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-lift);
+  box-shadow: none;
   padding: 10px;
   overflow: hidden;
 }
+html[data-theme="dark"] .hero__map { background: var(--bg-1); }
 /* portrait map (920×1170): cap height so the card fits the first screen;
    the SVG is transparent, so `contain` letterboxes onto the card bg */
-.hero__map img { display: block; width: 100%; height: auto; max-height: min(calc(100vh - 300px), 560px); object-fit: contain; border-radius: var(--radius); }
+.hero__map img { display: block; width: 100%; height: auto; max-height: min(calc((100vh - 300px) * .9), 504px); object-fit: contain; border-radius: var(--radius); }
 .hero__map figcaption {
   display: block;
   padding: 12px 14px 6px;
@@ -184,11 +247,11 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Conso
 }
 .btn:hover { transform: translateY(-1px); }
 .btn--primary {
-  background: var(--brand-grad);
-  color: #1a1500;
-  box-shadow: 0 6px 18px -8px rgba(240,169,46,.75);
+  background: var(--theme-grad);
+  color: var(--accent-ink);
+  box-shadow: 0 6px 18px -8px rgba(52,120,184,.5);
 }
-.btn--primary:hover { box-shadow: 0 10px 24px -10px rgba(240,169,46,.85); }
+.btn--primary:hover { box-shadow: 0 10px 24px -10px rgba(52,120,184,.6); }
 .btn--ghost {
   background: var(--bg-1);
   color: var(--text);
@@ -443,11 +506,11 @@ a.dl-menu__item:hover { background: var(--bg-2); color: var(--text); }
 .code code { font-size: inherit; }
 /* syntax */
 .c-c    { color: #6b7280; }
-.c-cmd  { color: #b45309; font-weight: 600; }
-.c-cd   { color: #c2410c; font-weight: 600; }
-.c-tag  { color: #be185d; }
-.c-str  { color: #4d7c0f; }
-.c-ok   { color: #1d8a5a; font-weight: 600; }
+.c-cmd  { color: #a8703a; font-weight: 600; }
+.c-cd   { color: #b06a44; font-weight: 600; }
+.c-tag  { color: #a35a78; }
+.c-str  { color: #5f7a3e; }
+.c-ok   { color: #3f7a5e; font-weight: 600; }
 .c-out  { color: #4b5563; }
 .inline {
   background: var(--bg-3);
@@ -571,22 +634,31 @@ select::-ms-expand { display: none; }
 /* ---------- dark surface: mirrors the desktop clean-style dark tokens ---------- */
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg:      hsl(240 3.8% 8%);
+  --bg:      hsl(218 18% 8%);
   --bg-1:    hsl(240 5% 10%);
   --bg-2:    hsl(240 3.8% 12%);
   --bg-3:    hsl(240 3.8% 16.7%);
   --line:    hsl(0 0% 13%);
   --line-2:  hsl(0 0% 20%);
-  --text:    hsl(0 0% 90%);
-  --text-dim:hsl(0 0% 80%);
-  --text-mute:hsl(0 0% 65%);
-  --accent:      hsl(217 92% 68%);
-  --accent-solid: hsl(221 72% 48%);
-  --accent-bright: hsl(217 92% 68%);
-  --accent-soft: hsl(222 40% 18%);
-  --ok:      hsl(152 48% 52%);
-  --warn:    hsl(45 96% 60%);
-  --danger:  hsl(0 91% 71%);
+  --text:    hsl(216 20% 92%);
+  --text-dim:hsl(216 16% 78%);
+  --text-mute:hsl(216 13% 64%);
+  /* the dark ramp lifts lightness (a dark ground needs it) but keeps the
+     ~45% saturation ceiling, so the accent stays a hue, not a neon */
+  --accent:      hsl(209 45% 66%);
+  --accent-solid: hsl(209 42% 46%);
+  --accent-bright: hsl(209 48% 72%);
+  --theme-1: hsl(209 40% 56%);
+  --theme-2: hsl(209 45% 66%);
+  --theme-3: hsl(209 50% 74%);
+  --theme-grad: linear-gradient(135deg, hsl(209 40% 56%) 0%, hsl(209 45% 66%) 55%, hsl(209 50% 74%) 100%);
+  --accent-soft: hsl(213 22% 20%);
+  --human:     #f7c948;
+  --human-ink: #ffd45c;
+  --human-grad: linear-gradient(135deg, #ffd45c 0%, #f7c948 55%, #f0a92e 100%);
+  --ok:      hsl(152 38% 55%);
+  --warn:    hsl(42 55% 62%);
+  --danger:  hsl(0 58% 68%);
   --shadow-soft: 0 1px 2px rgba(0,0,0,.4);
   --shadow-card: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.45);
   --shadow-lift: 0 2px 4px rgba(0,0,0,.5), 0 16px 40px rgba(0,0,0,.55);

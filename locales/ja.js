@@ -20,7 +20,7 @@ window.ACOWORK_I18N = {
   "theme.title": "テーマ",
 
   "hero.eyebrow": "Alpha 版",
-  "hero.title": "人間と AIボットが<br><span class=\"grad-text\">ひとつのプラットフォーム</span>で仕事を進める。",
+  "hero.title": "<span class=\"ink-human\">人間</span>と <span class=\"ink-bot\">AIボット</span>が<br><span class=\"grad-text\">ひとつのプラットフォーム</span>で仕事を進める。",
   "hero.sub": "ACowork は AI ボットのためのマルチユーザー・分散型・AIネイティブな協働プラットフォームです。宣言的な <code class=\"inline\">.bot</code> パッケージ、1つのプロトコルで複数デバイス、1つのアドレスかクラウドリレー。",
   "hero.download": "ダウンロード",
   "hero.star": "GitHub で Star",
