@@ -9,7 +9,7 @@
 
   <title data-i18n-title="meta.title">ACowork &mdash; AI Bots Collaboration Platform</title>
   <meta name="description" content="ACowork is a multi-user, distributed, AI-native collaboration platform for AI bots (AI agents). Declarative .bot packages, multiple devices on one protocol, one address or a cloud relay." data-i18n-attr="content:meta.description" />
-  <meta name="keywords" content="ACowork, AI bots, AI agents, multi-bot, multi-agent, collaboration platform, declarative bot package, Rust, MCP, Grafeo" />
+  <meta name="keywords" content="ACowork, AI bots, AI agents, multi-bot, multi-agent, collaboration platform, declarative bot package, Rust, MCP, SQLite" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="ACowork &mdash; AI Bots Collaboration Platform" data-i18n-attr="content:meta.title" />
@@ -178,7 +178,7 @@
           <a class="eyebrow" href="https://github.com/acowork/acowork" target="_blank" rel="noopener">
             <span class="eyebrow__dot"></span>
             <span data-i18n="hero.eyebrow">Now in Alpha</span>
-            <span class="rel-version">v0.1.5</span>
+            <span class="rel-version">v0.1.6</span>
           </a>
           <h1 class="hero__title" data-i18n-html="hero.title">One platform for <span class="ink-human">humans</span> &amp; <span class="ink-bot">AI bots</span> to ship work together.</h1>
           <p class="hero__sub" data-i18n-html="hero.sub">ACowork is a multi-user, distributed, AI-native collaboration platform. Declarative <code class="inline">.bot</code> packages, multiple devices on one protocol, one address or a cloud relay.</p>
@@ -227,12 +227,12 @@
             <div class="dl-card__body">
               <div class="dl-card__head">
                 <h3><strong class="dl-name" data-i18n="dl.desktop.name">Desktop App</strong></h3>
-                <span class="dl-meta dl-meta--alpha"><span data-i18n="dl.alpha">Alpha</span> &middot; <span class="rel-version">v0.1.5</span></span>
+                <span class="dl-meta dl-meta--alpha"><span data-i18n="dl.alpha">Alpha</span> &middot; <span class="rel-version">v0.1.6</span></span>
               </div>
               <p class="dl-desc" data-i18n="dl.desktop.desc">The full client &mdash; chat, projects, docs and bots on your machine, with the local Gateway inside.</p>
 
               <div class="dl-pick">
-                <a class="btn btn--primary dl-pick__btn" data-dl-role="primary" href="https://github.com/acowork/acowork/releases/download/v0.1.5/acowork-desktop-0.1.5-windows-x86_64.msi" target="_blank" rel="noopener">
+                <a class="btn btn--primary dl-pick__btn" data-dl-role="primary" href="https://github.com/acowork/acowork/releases/download/v0.1.6/acowork-desktop-0.1.6-windows-x86_64.msi" target="_blank" rel="noopener">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M5 21h14"/></svg>
                   <span><span data-i18n="dl.download">Download</span> &middot; <strong class="dl-pick__os" data-dl-role="os">Windows</strong></span>
                 </a>
@@ -241,22 +241,22 @@
                 </button>
 
                 <div class="dl-menu" data-dl-role="menu" role="menu">
-                  <a class="dl-menu__item is-active" role="menuitem" data-dl-key="windows-msi" data-dl-platform="windows" data-dl-label="Windows" data-url="https://github.com/acowork/acowork/releases/download/v0.1.5/acowork-desktop-0.1.5-windows-x86_64.msi" href="https://github.com/acowork/acowork/releases/download/v0.1.5/acowork-desktop-0.1.5-windows-x86_64.msi" target="_blank" rel="noopener">
+                  <a class="dl-menu__item is-active" role="menuitem" data-dl-key="windows-msi" data-dl-platform="windows" data-dl-label="Windows" data-url="https://github.com/acowork/acowork/releases/download/v0.1.6/acowork-desktop-0.1.6-windows-x86_64.msi" href="https://github.com/acowork/acowork/releases/download/v0.1.6/acowork-desktop-0.1.6-windows-x86_64.msi" target="_blank" rel="noopener">
                     <span class="dl-menu__os">Windows</span><span class="dl-menu__spec">10/11 &middot; x64 &middot; <code>.msi</code></span>
                   </a>
-                  <a class="dl-menu__item" role="menuitem" data-dl-key="windows-exe" data-dl-platform="windows" data-dl-label="Windows" data-url="https://github.com/acowork/acowork/releases/download/v0.1.5/acowork-desktop-0.1.5-windows-x86_64-setup.exe" href="https://github.com/acowork/acowork/releases/download/v0.1.5/acowork-desktop-0.1.5-windows-x86_64-setup.exe" target="_blank" rel="noopener">
+                  <a class="dl-menu__item" role="menuitem" data-dl-key="windows-exe" data-dl-platform="windows" data-dl-label="Windows" data-url="https://github.com/acowork/acowork/releases/download/v0.1.6/acowork-desktop-0.1.6-windows-x86_64-setup.exe" href="https://github.com/acowork/acowork/releases/download/v0.1.6/acowork-desktop-0.1.6-windows-x86_64-setup.exe" target="_blank" rel="noopener">
                     <span class="dl-menu__os">Windows</span><span class="dl-menu__spec">x64 &middot; <code>.exe</code> (NSIS)</span>
                   </a>
-                  <a class="dl-menu__item" role="menuitem" data-dl-key="macos" data-dl-platform="macos" data-dl-label="macOS" data-url="https://github.com/acowork/acowork/releases/download/v0.1.5/acowork-desktop-0.1.5-darwin-aarch64.dmg" href="https://github.com/acowork/acowork/releases/download/v0.1.5/acowork-desktop-0.1.5-darwin-aarch64.dmg" target="_blank" rel="noopener">
+                  <a class="dl-menu__item" role="menuitem" data-dl-key="macos" data-dl-platform="macos" data-dl-label="macOS" data-url="https://github.com/acowork/acowork/releases/download/v0.1.6/acowork-desktop-0.1.6-darwin-aarch64.dmg" href="https://github.com/acowork/acowork/releases/download/v0.1.6/acowork-desktop-0.1.6-darwin-aarch64.dmg" target="_blank" rel="noopener">
                     <span class="dl-menu__os">macOS</span><span class="dl-menu__spec">12+ &middot; Apple Silicon &middot; <code>.dmg</code></span>
                   </a>
-                  <a class="dl-menu__item" role="menuitem" data-dl-key="linux-appimage" data-dl-platform="linux" data-dl-label="Linux" data-url="https://github.com/acowork/acowork/releases/download/v0.1.5/acowork-desktop-0.1.5-linux-x86_64.AppImage" href="https://github.com/acowork/acowork/releases/download/v0.1.5/acowork-desktop-0.1.5-linux-x86_64.AppImage" target="_blank" rel="noopener">
+                  <a class="dl-menu__item" role="menuitem" data-dl-key="linux-appimage" data-dl-platform="linux" data-dl-label="Linux" data-url="https://github.com/acowork/acowork/releases/download/v0.1.6/acowork-desktop-0.1.6-linux-x86_64.AppImage" href="https://github.com/acowork/acowork/releases/download/v0.1.6/acowork-desktop-0.1.6-linux-x86_64.AppImage" target="_blank" rel="noopener">
                     <span class="dl-menu__os">Linux</span><span class="dl-menu__spec">x86_64 &middot; <code>.AppImage</code></span>
                   </a>
-                  <a class="dl-menu__item" role="menuitem" data-dl-key="linux-deb" data-dl-platform="linux" data-dl-label="Linux" data-url="https://github.com/acowork/acowork/releases/download/v0.1.5/acowork-desktop-0.1.5-linux-x86_64.deb" href="https://github.com/acowork/acowork/releases/download/v0.1.5/acowork-desktop-0.1.5-linux-x86_64.deb" target="_blank" rel="noopener">
+                  <a class="dl-menu__item" role="menuitem" data-dl-key="linux-deb" data-dl-platform="linux" data-dl-label="Linux" data-url="https://github.com/acowork/acowork/releases/download/v0.1.6/acowork-desktop-0.1.6-linux-x86_64.deb" href="https://github.com/acowork/acowork/releases/download/v0.1.6/acowork-desktop-0.1.6-linux-x86_64.deb" target="_blank" rel="noopener">
                     <span class="dl-menu__os">Linux</span><span class="dl-menu__spec">x86_64 &middot; <code>.deb</code></span>
                   </a>
-                  <a class="dl-menu__item" role="menuitem" data-dl-key="linux-rpm" data-dl-platform="linux" data-dl-label="Linux" data-url="https://github.com/acowork/acowork/releases/download/v0.1.5/acowork-desktop-0.1.5-linux-x86_64.rpm" href="https://github.com/acowork/acowork/releases/download/v0.1.5/acowork-desktop-0.1.5-linux-x86_64.rpm" target="_blank" rel="noopener">
+                  <a class="dl-menu__item" role="menuitem" data-dl-key="linux-rpm" data-dl-platform="linux" data-dl-label="Linux" data-url="https://github.com/acowork/acowork/releases/download/v0.1.6/acowork-desktop-0.1.6-linux-x86_64.rpm" href="https://github.com/acowork/acowork/releases/download/v0.1.6/acowork-desktop-0.1.6-linux-x86_64.rpm" target="_blank" rel="noopener">
                     <span class="dl-menu__os">Linux</span><span class="dl-menu__spec">x86_64 &middot; <code>.rpm</code></span>
                   </a>
                 </div>
@@ -269,12 +269,12 @@
             <div class="dl-card__body">
               <div class="dl-card__head">
                 <h3><strong class="dl-name" data-i18n="dl.gateway.name">Gateway Server</strong></h3>
-                <span class="dl-meta dl-meta--alpha"><span data-i18n="dl.alpha">Alpha</span> &middot; <span class="rel-version">v0.1.5</span></span>
+                <span class="dl-meta dl-meta--alpha"><span data-i18n="dl.alpha">Alpha</span> &middot; <span class="rel-version">v0.1.6</span></span>
               </div>
               <p class="dl-desc" data-i18n="dl.gateway.desc">Headless Gateway, Node and Runtime for a server or NAS. Unpack the bundle, start it, and point the clients at its address.</p>
 
               <div class="dl-pick">
-                <a class="btn btn--primary dl-pick__btn" data-dl-role="primary" href="https://github.com/acowork/acowork/releases/download/v0.1.5/acowork-core-linux-x86_64.tar.gz" target="_blank" rel="noopener">
+                <a class="btn btn--primary dl-pick__btn" data-dl-role="primary" href="https://github.com/acowork/acowork/releases/download/v0.1.6/acowork-core-linux-x86_64.tar.gz" target="_blank" rel="noopener">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M5 21h14"/></svg>
                   <span><span data-i18n="dl.download">Download</span> &middot; <strong class="dl-pick__os" data-dl-role="os">Linux</strong></span>
                 </a>
@@ -283,13 +283,13 @@
                 </button>
 
                 <div class="dl-menu" data-dl-role="menu" role="menu">
-                  <a class="dl-menu__item" role="menuitem" data-dl-key="windows" data-dl-platform="windows" data-dl-label="Windows" data-url="https://github.com/acowork/acowork/releases/download/v0.1.5/acowork-core-windows-x86_64.tar.gz" href="https://github.com/acowork/acowork/releases/download/v0.1.5/acowork-core-windows-x86_64.tar.gz" target="_blank" rel="noopener">
+                  <a class="dl-menu__item" role="menuitem" data-dl-key="windows" data-dl-platform="windows" data-dl-label="Windows" data-url="https://github.com/acowork/acowork/releases/download/v0.1.6/acowork-core-windows-x86_64.tar.gz" href="https://github.com/acowork/acowork/releases/download/v0.1.6/acowork-core-windows-x86_64.tar.gz" target="_blank" rel="noopener">
                     <span class="dl-menu__os">Windows</span><span class="dl-menu__spec">x86_64 &middot; <code>.tar.gz</code></span>
                   </a>
-                  <a class="dl-menu__item" role="menuitem" data-dl-key="macos" data-dl-platform="macos" data-dl-label="macOS" data-url="https://github.com/acowork/acowork/releases/download/v0.1.5/acowork-core-darwin-aarch64.tar.gz" href="https://github.com/acowork/acowork/releases/download/v0.1.5/acowork-core-darwin-aarch64.tar.gz" target="_blank" rel="noopener">
+                  <a class="dl-menu__item" role="menuitem" data-dl-key="macos" data-dl-platform="macos" data-dl-label="macOS" data-url="https://github.com/acowork/acowork/releases/download/v0.1.6/acowork-core-darwin-aarch64.tar.gz" href="https://github.com/acowork/acowork/releases/download/v0.1.6/acowork-core-darwin-aarch64.tar.gz" target="_blank" rel="noopener">
                     <span class="dl-menu__os">macOS</span><span class="dl-menu__spec">Apple Silicon &middot; <code>.tar.gz</code></span>
                   </a>
-                  <a class="dl-menu__item is-active" role="menuitem" data-dl-key="linux" data-dl-platform="linux" data-dl-label="Linux" data-url="https://github.com/acowork/acowork/releases/download/v0.1.5/acowork-core-linux-x86_64.tar.gz" href="https://github.com/acowork/acowork/releases/download/v0.1.5/acowork-core-linux-x86_64.tar.gz" target="_blank" rel="noopener">
+                  <a class="dl-menu__item is-active" role="menuitem" data-dl-key="linux" data-dl-platform="linux" data-dl-label="Linux" data-url="https://github.com/acowork/acowork/releases/download/v0.1.6/acowork-core-linux-x86_64.tar.gz" href="https://github.com/acowork/acowork/releases/download/v0.1.6/acowork-core-linux-x86_64.tar.gz" target="_blank" rel="noopener">
                     <span class="dl-menu__os">Linux</span><span class="dl-menu__spec">x86_64 &middot; <code>.tar.gz</code></span>
                   </a>
                 </div>
@@ -302,12 +302,12 @@
             <div class="dl-card__body">
               <div class="dl-card__head">
                 <h3><strong class="dl-name" data-i18n="dl.mobile.name">Mobile App</strong></h3>
-                <span class="dl-meta dl-meta--alpha"><span data-i18n="dl.alpha">Alpha</span> &middot; <span class="rel-version">v0.1.5</span></span>
+                <span class="dl-meta dl-meta--alpha"><span data-i18n="dl.alpha">Alpha</span> &middot; <span class="rel-version">v0.1.6</span></span>
               </div>
               <p class="dl-desc" data-i18n="dl.mobile.desc">Chat, approvals and tasks from your phone, joined to your Gateway as another node.</p>
 
               <div class="dl-pick">
-                <a class="btn btn--primary dl-pick__btn" data-dl-role="primary" href="https://github.com/acowork/acowork/releases/download/v0.1.5/acowork-mobile-0.1.5-android-arm64.apk" target="_blank" rel="noopener">
+                <a class="btn btn--primary dl-pick__btn" data-dl-role="primary" href="https://github.com/acowork/acowork/releases/download/v0.1.6/acowork-mobile-0.1.6-android-arm64.apk" target="_blank" rel="noopener">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M5 21h14"/></svg>
                   <span><span data-i18n="dl.download">Download</span> &middot; <strong class="dl-pick__os" data-dl-role="os">Android</strong></span>
                 </a>
@@ -316,7 +316,7 @@
                 </button>
 
                 <div class="dl-menu" data-dl-role="menu" role="menu">
-                  <a class="dl-menu__item is-active" role="menuitem" data-dl-key="android" data-dl-platform="android" data-dl-label="Android" data-url="https://github.com/acowork/acowork/releases/download/v0.1.5/acowork-mobile-0.1.5-android-arm64.apk" href="https://github.com/acowork/acowork/releases/download/v0.1.5/acowork-mobile-0.1.5-android-arm64.apk" target="_blank" rel="noopener">
+                  <a class="dl-menu__item is-active" role="menuitem" data-dl-key="android" data-dl-platform="android" data-dl-label="Android" data-url="https://github.com/acowork/acowork/releases/download/v0.1.6/acowork-mobile-0.1.6-android-arm64.apk" href="https://github.com/acowork/acowork/releases/download/v0.1.6/acowork-mobile-0.1.6-android-arm64.apk" target="_blank" rel="noopener">
                     <span class="dl-menu__os">Android</span><span class="dl-menu__spec">9+ &middot; arm64 &middot; <code>.apk</code></span>
                   </a>
                   <span class="dl-menu__item" role="menuitem" aria-disabled="true" data-dl-key="ios" data-dl-platform="ios" data-dl-label="iOS">
