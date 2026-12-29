@@ -75,6 +75,10 @@
   --text:      #172033;
   --text-dim:  #475467;
   --text-mute: #7a8699;
+  /* nav-scoped secondary text. --text-dim drives body copy as well, so it
+     cannot be dimmed site-wide for the nav alone; this token is used by the
+     nav links only. */
+  --text-nav:  #475467;
 
   /* code */
   --ok: #3f7a5e;
@@ -148,14 +152,27 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Conso
   transition: background .2s ease;
 }
 .nav.is-scrolled { background: rgba(255,255,255,.94); }
-.nav__inner { display: flex; align-items: center; gap: 24px; height: 64px; }
-.nav__brand { display: flex; align-items: center; }
-.nav__logo  { height: 38px; width: auto; }
-.nav__links { display: flex; gap: 6px; margin-left: 20px; flex: 1; }
+/* The nav owns its own width and centering. `.container` is a page-wide
+   class and each site sets it differently (1200 / 1152 / 1120), which is
+   exactly what made the bar jump between acowork.ai, hub and gallery. */
+.nav__inner {
+  width: min(1200px, calc(100% - 48px)); margin-inline: auto;
+  display: flex; align-items: center; gap: 24px; height: 64px;
+}
+/* Floor for the brand block: the widest brand of the three sites (logo +
+   "App Gallery" tag) measured 231px, so the link group starts at the same
+   x on every site and in every locale. */
+.nav__brand { display: flex; align-items: center; min-width: 240px; }
+.nav__logo  { height: 40px; width: auto; }
+.nav__links { display: flex; gap: 12px; margin-left: 20px; flex: 1; }
 .nav__links a {
-  /* roomier, lighter labels: 16px regular reads calmer than 15px/500 */
-  color: var(--text-dim); font-size: 1rem; font-weight: 400;
-  padding: 8px 16px; border-radius: var(--radius-pill);
+  /* nav labels are 15px/400 on all three sites. This was 16px/400 (itself
+     moved up from 15px/500): 16px is larger than the 14-15px mainstream nav
+     norm, which is what made the bar read heavy. 15px/400 is the lighter
+     weight the three bars now share, and the padding/gap match the
+     satellite sites so the link group starts at the same x everywhere. */
+  color: var(--text-nav); font-size: 15px; font-weight: 400;
+  padding: 8px 12px; border-radius: var(--radius-pill);
   transition: color .18s ease, background .18s ease;
 }
 .nav__links a:hover { color: var(--text); background: var(--bg-2); }
@@ -247,7 +264,7 @@ html[data-theme="dark"] .hero__map { background: var(--bg-1); }
   padding: 12px 22px;
   border-radius: var(--radius-pill);
   border: 1px solid transparent;
-  font-weight: 600; font-size: .98rem;
+  font-weight: 500; font-size: .98rem;
   cursor: pointer;
   transition: transform .15s ease, box-shadow .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
 }
@@ -584,6 +601,8 @@ a.dl-menu__item:hover { background: var(--bg-2); color: var(--text); }
 }
 @media (max-width: 760px) {
   .container { width: calc(100% - 32px); }
+  .nav__inner { width: calc(100% - 32px); }
+  .nav__brand { min-width: 0; }
   .section { padding: 60px 0; }
   .hero { padding: 40px 0; }
   .nav__links {
@@ -649,6 +668,9 @@ html[data-theme="dark"] {
   --text:    hsl(216 20% 92%);
   --text-dim:hsl(216 16% 78%);
   --text-mute:hsl(216 13% 64%);
+  /* nav-scoped secondary text: --text-dim also drives body copy (hero__sub,
+     figcaption), so the nav gets its own, dimmer value on dark. */
+  --text-nav: hsl(216 12% 62%);
   /* dark: text ramps up, fills ramp down. Both stay around 55-60%
      saturation so the blue reads as a colour instead of a grey wash */
   --accent:      hsl(209 58% 70%);
@@ -701,7 +723,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   height: 38px; padding: 0 12px; cursor: pointer;
   background: transparent; border: 1px solid var(--line-2);
   border-radius: var(--radius-sm); color: var(--text-mute);
-  font-size: .86rem; font-weight: 600; line-height: 1;
+  font-size: .86rem; font-weight: 500; line-height: 1;
   transition: background .18s ease, color .18s ease, border-color .18s ease;
 }
 .lang__btn:hover, .lang.is-open .lang__btn { background: var(--bg-2); color: var(--text); }
