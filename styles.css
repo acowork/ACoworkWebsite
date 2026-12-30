@@ -179,7 +179,9 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Conso
   transition: color .18s ease, background .18s ease;
 }
 .nav__links a:hover { color: var(--text); background: var(--bg-2); }
-.nav__actions { display: flex; align-items: center; gap: 10px; }
+/* the shared bar marks the site you are on */
+.nav__links a[aria-current="page"] { color: var(--text); }
+.nav__actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
 .nav__social { display: inline-flex; align-items: center; gap: 2px; }
 .nav__icon {
   display: inline-flex; align-items: center; justify-content: center;
@@ -234,6 +236,9 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Conso
 }
 .hero__sub { color: var(--text-dim); font-size: 1.08rem; max-width: 520px; }
 .hero__sub strong { color: var(--text); }
+.hero__links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 20px; }
+.hero__links a { color: var(--text-dim); font-size: 14px; font-weight: 500; }
+.hero__links a:hover { color: var(--text); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
 
 /* the collaboration map replaces the old terminal card */
@@ -750,6 +755,9 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .lang__item.is-active { color: var(--text); font-weight: 600; }
 .lang__item.is-active::after { content: '✓'; color: var(--accent); font-size: .8rem; }
 .lang__item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* the switcher lives in the footer now, so its menu opens upward */
+.footer .lang { order: 1; }
+.footer .lang__menu { top: auto; bottom: calc(100% + 8px); }
 
 /* dark nav plate — the translucent white one reads as a glare band */
 html[data-theme="dark"] .nav { background: hsl(240 3.8% 8% / .78); }
