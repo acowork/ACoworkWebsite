@@ -73,6 +73,7 @@ function isIgnored(rel, rules) {
 function applySite(html) {
   let out = html.replace(/(<link rel="canonical" href=")[^"]*(")/, '$1https://acowork.cn/$2');
   out = out.replace(/<p class="footer__icp"([^>]*)\s+hidden>/, '<p class="footer__icp"$1>');
+  out = out.replace(/href="https:\/\/acowork\.ai"/g, 'href="https://acowork.cn"');
   out = out.replace(/href="https:\/\/hub\.acowork\.ai"/g, 'href="https://hub.acowork.cn"');
   out = out.replace(/href="https:\/\/gallery\.acowork\.ai"/g, 'href="https://gallery.acowork.cn"');
   return out;
