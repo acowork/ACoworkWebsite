@@ -166,12 +166,15 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Conso
 .nav__logo  { height: 40px; width: auto; }
 .nav__links { display: flex; gap: 12px; margin-left: 20px; flex: 1; }
 .nav__links a {
-  /* nav labels are 15px/400 on all three sites. This was 16px/400 (itself
-     moved up from 15px/500): 16px is larger than the 14-15px mainstream nav
-     norm, which is what made the bar read heavy. 15px/400 is the lighter
-     weight the three bars now share, and the padding/gap match the
-     satellite sites so the link group starts at the same x everywhere. */
-  color: var(--text-nav); font-size: 15px; font-weight: 400;
+  /* nav labels are 14px/400 on all three sites. History: 15px/500 -> 16px/400
+     -> 15px/400 -> 14px/400. 14px is the mainstream nav norm (Tailwind
+     text-sm, e.g. the reference bar this was compared against), and it is
+     also where Inter stops reading heavier than a system-ui face: at 15px
+     Inter's cap height was 12px against 11px for Segoe UI at the same
+     size, which is what made the labels look both too big and too bold.
+     Weight stays 400 and the padding/gap keep the link group starting at
+     the same x on every site. */
+  color: var(--text-nav); font-size: 14px; font-weight: 400;
   padding: 8px 12px; border-radius: var(--radius-pill);
   transition: color .18s ease, background .18s ease;
 }
