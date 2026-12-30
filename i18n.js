@@ -85,13 +85,24 @@
     return DEFAULT_CODE;
   }
 
+  /* --- locale files ---
+     They are fetched with the same version marker as the page's own assets:
+     the script tag carries ?v=, so a translation change lands on a new URL
+     instead of a warm cache. */
+  function assetVersion() {
+    var tag = document.querySelector('script[src*="i18n.js"]');
+    if (!tag) return '';
+    var m = /[?&]v=([^&]+)/.exec(tag.src);
+    return m ? '?v=' + m[1] : '';
+  }
+
   /* --- locale files --- */
   var loaded = {};
   function load(code) {
     if (loaded[code]) return Promise.resolve(loaded[code]);
     return new Promise(function (resolve) {
       var s = document.createElement('script');
-      s.src = 'locales/' + code + '.js';
+      s.src = 'locales/' + code + '.js' + assetVersion();
       s.async = false;
       s.onload = function () {
         loaded[code] = window.ACOWORK_I18N || null;
@@ -149,7 +160,22 @@
     stampYear();
     localizeHeroArt(dict, code);
     syncSwitcher(code);
+    propagateLang(code);
     if (typeof window.ACoworkApplyThemeLabel === 'function') window.ACoworkApplyThemeLabel();
+  }
+
+  /* --- the language travels to the other two sites ---
+     localStorage is per origin, so a choice made here cannot reach
+     hub.acowork.ai or gallery.acowork.ai. The shared bar's links carry
+     the code in ?lang=, and each site reads it back on arrival. */
+  function propagateLang(code) {
+    document.querySelectorAll('a[data-crosssite]').forEach(function (a) {
+      var href = a.getAttribute('href');
+      if (!href) return;
+      var base = href.split('?')[0].split('#')[0];
+      var hash = href.indexOf('#') !== -1 ? href.slice(href.indexOf('#')) : '';
+      a.setAttribute('href', base + '?lang=' + encodeURIComponent(code) + hash);
+    });
   }
 
   /* --- hero artwork: the collaboration map is an SVG with

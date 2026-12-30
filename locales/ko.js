@@ -4,6 +4,7 @@ window.ACOWORK_I18N = {
   "meta.description": "ACowork는 AI 봇(AI 에이전트)을 위한 다중 사용자·분산형·AI 네이티브 협업 플랫폼입니다. 선언적 .bot 패키지, 하나의 프로토콜로 여러 대바, 하나의 주소 또는 클라우드 릴레이.",
   "meta.ogDescription": "다중 사용자 &middot; 분산형 &middot; AI 네이티브. 선언적 .bot 패키지, 하나의 프로토콜로 여러 대바, 하나의 주소 또는 클라우드 릴레이.",
 
+  "nav.home": "홈",
   "nav.primary": "주요 내비게이션",
   "nav.community": "커뮤니티",
   "nav.download": "다운로드",

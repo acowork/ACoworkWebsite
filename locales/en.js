@@ -5,6 +5,7 @@ window.ACOWORK_I18N = {
   "meta.description": "ACowork is a multi-user, distributed, AI-native collaboration platform for AI bots (AI agents). Declarative .bot packages, multiple devices on one protocol, one address or a cloud relay.",
   "meta.ogDescription": "Multi-user &middot; distributed &middot; AI-native. Declarative .bot packages, multiple devices on one protocol, one address or a cloud relay.",
 
+  "nav.home": "Home",
   "nav.primary": "Primary",
   "nav.community": "Community",
   "nav.download": "Download",

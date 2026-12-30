@@ -5,6 +5,7 @@ window.ACOWORK_I18N = {
   "meta.description": "ACowork 是面向 AI 智能体的多人协作平台：分布式、AI 原生。声明式 .bot 包、一套协议打通多台设备，一个地址直连，或经云端中继。",
   "meta.ogDescription": "多人 &middot; 分布式 &middot; AI 原生。声明式 .bot 包、一套协议打通多台设备，一个地址直连，或经云端中继。",
 
+  "nav.home": "首页",
   "nav.primary": "主导航",
   "nav.community": "社区",
   "nav.download": "下载",

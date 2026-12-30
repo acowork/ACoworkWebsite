@@ -4,6 +4,7 @@ window.ACOWORK_I18N = {
   "meta.description": "ACowork は AI ボット（AIエージェント）のためのマルチユーザー・分散型・AIネイティブな協働プラットフォームです。宣言的な .bot パッケージ、1つのプロトコルで複数デバイス、1つのアドレスかクラウドリレー。",
   "meta.ogDescription": "マルチユーザー &middot; 分散型 &middot; AIネイティブ。宣言的な .bot パッケージ、1つのプロトコルで複数デバイス、1つのアドレスかクラウドリレー。",
 
+  "nav.home": "ホーム",
   "nav.primary": "メインナビゲーション",
   "nav.community": "コミュニティ",
   "nav.download": "ダウンロード",
